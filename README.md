@@ -144,3 +144,12 @@ Kaikki tilit on tarkoitus pitää **yhdistyksen nimissä, ei henkilökohtaisina*
 2. Zapier (kirjautuminen Googlella, kasvuntekijat@gmail.com) lähettää asiakkaalle automaattisen vahvistuksen Gmailista. Zap: "Laskupyyntö → vahvistus asiakkaalle". Ilmaisversiossa 100 viestiä/kk.
    - Vahvistuksen sisältö: otsikko "Tilausvahvistus: [tapahtuma]"; tilaus vastaanotettu, aika (kahvitus klo 12.30, ohjelma klo 13.00–16.00), paikka (Museo Militaria, Tykkihalli, Vanhankaupunginkatu 19, Hämeenlinna) + karttalinkki, sisäänpääsy (ei lippua, ovella kerrotaan yrityksen tai oman nimen), tilauksen tiedot (lippu, summa, yritys, osallistujat). Vastaukset menevät osoitteeseen kasvuntekijat@gmail.com.
 3. Lasku tehdään käsin Holvissa: Laskutus → Uusi lasku. Tiedot (yritys, Y-tunnus, verkkolaskuosoite, lippu, summa) löytyvät Netlifyn ilmoitusviestistä.
+
+## 11. Itsenäisyyspäivän ennakkohinnat (6.12.2026 asti)
+
+- `kampanja.js` lukee päättymisajan `<html data-kampanja-loppuu="2026-12-06T23:59:59+02:00">` ja näyttää kampanjanauhan, laskurin ja ennakkohinnat. Kampanjan jälkeen `.k-on`-elementit piiloutuvat ja `.k-off`-elementit näkyvät, eikä uutta julkaisua tarvita.
+- Esikatselu kampanjan jälkeisestä tilasta: lisää osoitteeseen `?kampanja=ohi`.
+- Lipputiedot ovat `window.SEMINAARI`-asetuksissa (puolustus.html, kasvu.html): `hinta` + `holvi` = normaalituote, `kampanja` + `holviKampanja` = ennakkotuote. Ryhmät: `yritys` ja `henkilo` (henkilölippu maksetaan itse, ei laskua).
+- Holvin ennakkotuotteet (nimessä "(ennakkohinta)"): yrityslippu 250 €, molemmat yritys 400 €, 3 lippua 600 €, henkilölippu 140 €, molemmat henkilö 250 €. Henkilöliput 7.12. alkaen: 190 € / molemmat 350 €.
+- 7.12.: piilota tai poista "(ennakkohinta)"-tuotteet Holvin verkkokaupasta, jotta niitä ei voi ostaa suoraan Holvin kauppasivulta.
+- Myyjien lomake (myyjat.html) käyttää samoja ennakkohintoja (`data-hk`).

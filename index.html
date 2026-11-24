@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fi">
+<html lang="fi" data-kampanja-loppuu="2026-12-06T23:59:59+02:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,7 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/kirsi.css?v=20261105a">
+<script src="/kampanja.js?v=20261124a"></script>
+<link rel="stylesheet" href="/kirsi.css?v=20261124c">
 </head>
 <body>
 
@@ -42,6 +43,12 @@
   <nav aria-label="Päävalikko"><a href="https://seminaarit.kirsilehto.fi/" aria-current="page">Seminaarit</a><a href="https://tue.kirsilehto.fi/">Tue kampanjaa</a><a href="https://www.kirsilehto.fi/">Kirsin sivuille</a></nav>
   <a class="btn" href="#seminaarit">Osta liput</a>
 </div></header>
+<aside class="kamp k-on" aria-label="Ennakkohinnat">
+  <div class="wrap">
+    <div class="kt"><b><span class="fi" role="img" aria-label="Suomen lippu"></span>Itsenäisyyspäivän ennakkohinnat 6.12. asti</b><span>Liput alkaen 140 €</span></div>
+    <div class="kr"><span class="cd" data-laskuri>Päättyy 6.12.</span><a href="#seminaarit">Katso seminaarit</a></div>
+  </div>
+</aside>
 
 <div class="pagehead">
   <p class="kicker">Kirsi Lehto kutsuu</p>
@@ -55,7 +62,7 @@
 
 <main class="seminars" id="seminaarit">
   <article class="sem">
-    <a class="sem-top hero-ad" href="https://seminaarit.kirsilehto.fi/puolustus" tabindex="-1" aria-hidden="true"><div class="ad"><img src="/kuvat/hero-puolustus-v3.webp" alt="" width="1600" height="699" loading="lazy"><div class="names"><div class="n"><div class="lbl"><b>Katleena<br>Kortesuo</b></div></div><div class="n"><div class="lbl"><b>Timo<br>Rotonen</b></div></div><div class="n"><div class="lbl"><b>Esa<br>Rautalinko</b></div></div><div class="n"><div class="lbl"><b>Tuija<br>Karanko</b></div></div></div></div></a>
+    <a class="sem-top hero-ad" href="https://seminaarit.kirsilehto.fi/puolustus" tabindex="-1" aria-hidden="true"><div class="ad"><img src="/kuvat/hero-puolustus-v4.webp" alt="" width="1080" height="560" loading="lazy"><div class="names"><div class="n"><div class="lbl"><b>Katleena<br>Kortesuo</b></div></div><div class="n"><div class="lbl"><b>Timo<br>Rotonen</b></div></div><div class="n"><div class="lbl"><b>Esa<br>Rautalinko</b></div></div><div class="n"><div class="lbl"><b>Tuija<br>Karanko</b></div></div></div></div></a>
     <div class="sem-body">
       <div class="sem-k">Kansallinen puolustusalan seminaari</div>
       <h2 id="sem-puolustus"><a href="https://seminaarit.kirsilehto.fi/puolustus">Mihin menet Eurooppa<br>- mihin Suomi?</a></h2>
@@ -73,7 +80,7 @@
   </article>
 
   <article class="sem teema-kasvu">
-    <a class="sem-top hero-ad" href="https://seminaarit.kirsilehto.fi/kasvu" tabindex="-1" aria-hidden="true"><div class="ad"><img src="/kuvat/hero-kasvu.webp" alt="" width="1600" height="726" loading="lazy"><div class="names"><div class="n"><div class="lbl"><b>Sami<br>Kotiniemi</b></div></div><div class="n"><div class="lbl"><b>Jukka<br>Leskelä</b></div></div><div class="n"><div class="lbl"><b>Aki<br>Kangasharju</b></div></div><div class="n"><div class="lbl"><b>Tiina<br>Laisi-Puheloinen</b></div></div></div></div></a>
+    <a class="sem-top hero-ad" href="https://seminaarit.kirsilehto.fi/kasvu" tabindex="-1" aria-hidden="true"><div class="ad"><img src="/kuvat/hero-kasvu-v2.webp" alt="" width="1080" height="560" loading="lazy"><div class="names"><div class="n"><div class="lbl"><b>Sami<br>Kotiniemi</b></div></div><div class="n"><div class="lbl"><b>Jukka<br>Leskelä</b></div></div><div class="n"><div class="lbl"><b>Aki<br>Kangasharju</b></div></div><div class="n"><div class="lbl"><b>Tiina<br>Laisi-Puheloinen</b></div></div></div></div></a>
     <div class="sem-body">
       <div class="sem-k">Kansallinen talouskasvun seminaari</div>
       <h2 id="sem-kasvu"><a href="https://seminaarit.kirsilehto.fi/kasvu">Rohkeutta ja energiaa<br>- mitä tarvitset, Suomi?</a></h2>
@@ -93,11 +100,12 @@
 
 <section class="combo"><div class="in">
   <div class="tx">
-    <div class="k">SUOSITUIN</div>
+    <div class="k"><span class="k-on">ENNAKKOHINTA 6.12. ASTI</span><span class="k-off">SUOSITUIN</span></div>
     <h2>Molemmat seminaarit</h2>
-    <p>14.1. ja 17.2.2027, yksi osallistuja. Säästät 80 €.</p>
+    <p class="k-on">14.1. ja 17.2.2027, yksi osallistuja. Yrityslippu 400 € (6.12. jälkeen 700 €), henkilölippu 250 € (6.12. jälkeen 350 €).</p>
+    <p class="k-off">14.1. ja 17.2.2027, yksi osallistuja. Säästät 80 €.</p>
   </div>
-  <div class="pr"><b>700 €</b><span>/ hlö</span></div>
+  <div class="pr"><b class="k-on">400 €</b><b class="k-off">700 €</b><span>/ hlö</span></div>
   <a class="btn light" href="https://seminaarit.kirsilehto.fi/puolustus#osta-molemmat">Osta molemmat</a>
 </div></section>
 

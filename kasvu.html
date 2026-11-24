@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fi">
+<html lang="fi" data-kampanja-loppuu="2026-12-06T23:59:59+02:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,18 +36,37 @@
 <script>
 window.SEMINAARI = {
   alv: 0,
+  // Ennakkohinnat päättyvät automaattisesti (päivämäärä: <html data-kampanja-loppuu>)
+  kampanja: { paiva: "6.12." },
   liput: [
-    { id: "yksi",     nimi: "Yrityslippu",          ali: "Tämä seminaari, 1 osallistuja",  netto: 390,  saasto: "",                    tag: "",
-      holvi: "https://holvi.com/shop/kirsilehto/product/0394681e94efb7187c0d00fa4c2139ea/" },
-    { id: "molemmat", nimi: "Molemmat seminaarit",  ali: "Puolustus 14.1. + Talouskasvu 17.2.2027, 1 osallistuja", netto: 700, saasto: "Säästät 80 €",  tag: "Suosituin",
-      holvi: "https://holvi.com/shop/kirsilehto/product/29a79d50ad71131787589d6ca171136a/" },
-    { id: "kolme",    nimi: "3 lippua",             ali: "Tämä seminaari, 333 € / hlö",    netto: 1000, saasto: "Säästät 170 €", tag: "",
-      holvi: "https://holvi.com/shop/kirsilehto/product/8779e169f514023aea8d423b93b3035e/" }
+    // ---- Yrityksille ----
+    { id: "yksi", ryhma: "yritys", kicker: "YRITYSLIPPU", kortti: "Tämä seminaari", nimi: "Yrityslippu", ali: "Tämä seminaari, 1 osallistuja",
+      yksikko: "/ hlö", kuvaus: "Paikka kansalliseen talouskasvun seminaariin 17.2.2027.",
+      hinta: 390, holvi: "https://holvi.com/shop/kirsilehto/product/0394681e94efb7187c0d00fa4c2139ea/",
+      kampanja: 250, holviKampanja: "https://holvi.com/shop/kirsilehto/product/c579592f470da53187966df5961003b4/" },
+    { id: "molemmat", ryhma: "yritys", tag: "Suosituin", nimi: "Molemmat seminaarit", ali: "Puolustus 14.1. + Talouskasvu 17.2.2027, 1 osallistuja",
+      yksikko: "/ hlö", kuvaus: "Paikka tähän seminaariin ja <a href='https://seminaarit.kirsilehto.fi/puolustus' style='color:inherit'>puolustusalan seminaariin</a>.", note: "14.1. + 17.2.2027, säästät 80 €", saasto: "Säästät 80 €",
+      hinta: 700, holvi: "https://holvi.com/shop/kirsilehto/product/29a79d50ad71131787589d6ca171136a/",
+      kampanja: 400, holviKampanja: "https://holvi.com/shop/kirsilehto/product/ffb46067651629cdbeb3f9a960759d88/" },
+    { id: "kolme", ryhma: "yritys", kicker: "TIIMILLE", nimi: "3 lippua", ali: "Tämä seminaari, 3 osallistujaa",
+      yksikko: "/ 3 hlö", kuvaus: "Kolme paikkaa tähän seminaariin. Osallistujien nimet voi ilmoittaa myöhemmin.", note: "333 € / hlö, säästät 170 €", saasto: "Säästät 170 €",
+      hinta: 1000, holvi: "https://holvi.com/shop/kirsilehto/product/8779e169f514023aea8d423b93b3035e/",
+      kampanjaNote: "200 € / hlö", kampanja: 600, holviKampanja: "https://holvi.com/shop/kirsilehto/product/bbfdadee398cbde2273449c67eb4402d/" },
+    // ---- Yksityishenkilöille (maksetaan itse, ei laskua) ----
+    { id: "henkilo", ryhma: "henkilo", kicker: "HENKILÖLIPPU", kortti: "Tämä seminaari", nimi: "Henkilölippu", ali: "Tämä seminaari, 1 osallistuja",
+      yksikko: "/ hlö", kuvaus: "Paikka kansalliseen talouskasvun seminaariin 17.2.2027.",
+      hinta: 190, holvi: "https://holvi.com/shop/kirsilehto/product/cada44aa5e7e7003005e5c47ad8421e8/",
+      kampanja: 140, holviKampanja: "https://holvi.com/shop/kirsilehto/product/a310f08fe30fa63e03e12d09d42d8e1b/" },
+    { id: "henkilo2", ryhma: "henkilo", kicker: "HENKILÖLIPPU", nimi: "Molemmat seminaarit", ali: "Henkilölippu, puolustus 14.1. + talouskasvu 17.2.2027",
+      yksikko: "/ hlö", kuvaus: "Paikka tähän seminaariin ja <a href='https://seminaarit.kirsilehto.fi/puolustus' style='color:inherit'>puolustusalan seminaariin</a>.",
+      hinta: 350, holvi: "https://holvi.com/shop/kirsilehto/product/0adf12b2587a1bb5fe48fa35161b2ad2/",
+      kampanja: 250, holviKampanja: "https://holvi.com/shop/kirsilehto/product/8607ab600117b49e572edd89265840e2/" }
   ]
 };
 </script>
 
-<link rel="stylesheet" href="/kirsi.css?v=20261105a">
+<script src="/kampanja.js?v=20261124a"></script>
+<link rel="stylesheet" href="/kirsi.css?v=20261124c">
 </head>
 <body class="teema-kasvu">
 
@@ -57,11 +76,17 @@ window.SEMINAARI = {
   <nav aria-label="Päävalikko"><a href="https://seminaarit.kirsilehto.fi/">Seminaarit</a><a href="#ohjelma" aria-current="page">Ohjelma</a><a href="#liput" aria-current="page">Liput</a><a href="#info" aria-current="page">Info</a><a href="https://tue.kirsilehto.fi/" aria-current="page">Tue kampanjaa</a><a href="https://www.kirsilehto.fi/" aria-current="page">Kirsin sivuille</a></nav>
   <button class="btn" data-osta="molemmat">Osta lippu</button>
 </div></header>
+<aside class="kamp k-on" aria-label="Ennakkohinnat">
+  <div class="wrap">
+    <div class="kt"><b><span class="fi" role="img" aria-label="Suomen lippu"></span>Itsenäisyyspäivän ennakkohinnat 6.12. asti</b><span>Liput alkaen 140 €</span></div>
+    <div class="kr"><span class="cd" data-laskuri>Päättyy 6.12.</span><a href="#liput">Katso liput</a></div>
+  </div>
+</aside>
 
 <header class="hero hero-ad">
   <div class="ad">
-    <img src="/kuvat/hero-kasvu.webp" alt="Sami Kotiniemi, Jukka Leskelä, Aki Kangasharju ja Tiina Laisi-Puheloinen" width="1600" height="726">
-    <div class="names"><div class="n" style="--b:73%"><div class="lbl"><b>Sami<br>Kotiniemi</b><small>Toimitusjohtaja, DA-Group</small></div></div><div class="n" style="--b:73%"><div class="lbl"><b>Jukka<br>Leskelä</b><small>Toimitusjohtaja, Energiateollisuus</small></div></div><div class="n" style="--b:73%"><div class="lbl"><b>Aki<br>Kangasharju</b><small>Toimitusjohtaja, ETLA ja EVA</small></div></div><div class="n" style="--b:73%"><div class="lbl"><b>Tiina<br>Laisi-Puheloinen</b><small>Toimitusjohtaja, Fiban</small></div></div></div>
+    <img src="/kuvat/hero-kasvu-v2.webp" alt="Sami Kotiniemi, Jukka Leskelä, Aki Kangasharju ja Tiina Laisi-Puheloinen" width="1080" height="560">
+    <div class="names"><div class="n" style="--b:76%"><div class="lbl"><b>Sami<br>Kotiniemi</b><small>Toimitusjohtaja, DA-Group</small></div></div><div class="n" style="--b:76%"><div class="lbl"><b>Jukka<br>Leskelä</b><small>Toimitusjohtaja, Energiateollisuus</small></div></div><div class="n" style="--b:76%"><div class="lbl"><b>Aki<br>Kangasharju</b><small>Toimitusjohtaja, ETLA ja EVA</small></div></div><div class="n" style="--b:76%"><div class="lbl"><b>Tiina<br>Laisi-Puheloinen</b><small>Toimitusjohtaja, Fiban</small></div></div></div>
   </div>
   <div class="hero-text"><div class="in">
     <p class="kicker">Kansallinen talouskasvun seminaari</p>
@@ -154,30 +179,14 @@ window.SEMINAARI = {
 
 <section class="tickets" id="liput">
   <h2 class="h2">Osta liput</h2>
-  <p class="lead">Paikkoja on rajoitetusti. Maksa laskulla, luottokortilla, verkkopankissa tai MobilePaylla.</p>
-  <div class="cards">
-    <div class="card">
-      <div class="k">YRITYSLIPPU</div><div class="n">Tämä seminaari</div>
-      <div class="p"><b>390 €</b><span>/ hlö</span></div>
-      <div class="note">1 osallistuja</div>
-      <p>Paikka kansalliseen talouskasvun seminaariin 17.2.2027.</p>
-      <button class="btn" data-osta="yksi">Osta lippu</button>
-    </div>
-    <div class="card feat">
-      <div class="k">SUOSITUIN</div><div class="n">Molemmat seminaarit</div>
-      <div class="p"><b>700 €</b><span>/ hlö</span></div>
-      <div class="note">14.1. + 17.2.2027, säästät 80 €</div>
-      <p>Paikka sekä talouskasvun seminaariin että <a href="https://seminaarit.kirsilehto.fi/puolustus" style="color:inherit">puolustusalan seminaariin</a>.</p>
-      <button class="btn" data-osta="molemmat">Osta lippu</button>
-    </div>
-    <div class="card">
-      <div class="k">TIIMILLE</div><div class="n">3 lippua</div>
-      <div class="p"><b>1 000 €</b><span>/ 3 hlö</span></div>
-      <div class="note">333 € / hlö, säästät 170 €</div>
-      <p>Kolme paikkaa tähän seminaariin. Osallistujien nimet voi ilmoittaa myöhemmin.</p>
-      <button class="btn" data-osta="kolme">Osta lippu</button>
-    </div>
+  <p class="lead k-on"><span class="fi" role="img" aria-label="Suomen lippu"></span>Itsenäisyyspäivän ennakkohinnat ovat voimassa 6.12. asti. Paikkoja on rajoitetusti.</p>
+  <p class="lead k-off">Paikkoja on rajoitetusti. Maksa laskulla, luottokortilla, verkkopankissa tai MobilePaylla.</p>
+  <div class="seg" role="tablist" aria-label="Lipputyyppi">
+    <button type="button" role="tab" data-ryhma="yritys" aria-selected="true">Yrityksille</button>
+    <button type="button" role="tab" data-ryhma="henkilo" aria-selected="false">Yksityishenkilöille</button>
   </div>
+  <p class="seg-note" id="seg-note" hidden>Henkilölippu maksetaan itse kortilla, verkkopankissa tai MobilePaylla. Jos yritys maksaa, valitse yrityslippu.</p>
+  <div class="cards" id="cards"></div>
   <div class="group">
     <div><strong>Isompi ryhmä?</strong> Teemme tarjouksen yli kolmen hengen ryhmille ja yrityskumppaneille.</div>
     <a href="mailto:kasvuntekijat@gmail.com?subject=Tarjouspyynt%C3%B6%3A%20Kansallinen%20talouskasvun%20seminaari">PYYDÄ TARJOUS</a>
@@ -226,7 +235,7 @@ window.SEMINAARI = {
 <div class="org">Järjestäjä: Kasvun Tekijät ry</div>
 
 <div class="sticky">
-  <small><b>17.2.2027</b><br>alk. 390 €</small>
+  <small><b>17.2.2027</b><br><span class="k-on">alk. 140 €</span><span class="k-off">alk. 190 €</span></small>
   <button class="btn" data-osta="molemmat">Osta lippu</button>
 </div>
 
@@ -258,7 +267,7 @@ window.SEMINAARI = {
       <div class="lbl" id="pay-lbl">Miten maksat?</div>
       <div class="pay" role="radiogroup" aria-labelledby="pay-lbl">
         <label><input type="radio" name="maksutapa" value="nyt" checked><b>Maksa nyt</b><span>Kortti, verkkopankki tai MobilePay</span></label>
-        <label><input type="radio" name="maksutapa" value="lasku"><b>Lasku yritykselle</b><span>14 pv netto, myös verkkolasku</span></label>
+        <label class="lasku-opt"><input type="radio" name="maksutapa" value="lasku"><b>Lasku yritykselle</b><span>14 pv netto, myös verkkolasku</span></label>
       </div>
     </div>
 
@@ -277,6 +286,7 @@ window.SEMINAARI = {
 
     <a class="btn k-cta go" id="k-go" href="#">Maksa</a>
     <button class="btn k-cta send" type="submit">Lähetä laskupyyntö</button>
+    <div class="hnote">Henkilölippu maksetaan itse kortilla, verkkopankissa tai MobilePaylla. Jos yritys maksaa, valitse yrityslippu.</div>
     <div class="warn" id="k-warn">Holvi-linkki puuttuu vielä tältä lipulta (asetukset sivun alussa).</div>
     <div class="err" id="k-err">Lähetys ei onnistunut. Lähetä tiedot sähköpostilla: <a href="mailto:kasvuntekijat@gmail.com">kasvuntekijat@gmail.com</a></div>
 
@@ -292,6 +302,6 @@ window.SEMINAARI = {
   </div>
 </dialog>
 
-<script src="/kassa.js?v=20261105a"></script>
+<script src="/kassa.js?v=20261124c"></script>
 </body>
 </html>

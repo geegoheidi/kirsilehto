@@ -1,37 +1,78 @@
-/* Kassapaneeli: lippuvalinta, hinta (valinnainen alv), Holvi-linkki ja laskupyyntö (Netlify Forms). Tiedot: window.SEMINAARI */
+/* Lippukortit ja kassapaneeli. Tiedot: window.SEMINAARI (sivun alussa).
+   Jokaisella lipulla on normaalihinta (hinta, holvi) ja kampanjahinta (kampanja, holviKampanja).
+   kampanja.js päättää, onko kampanja päällä (window.KAMPANJA). */
 (function(){
   const S = window.SEMINAARI;
+  const K = window.KAMPANJA !== false && !!S.kampanja;
   const dlg = document.getElementById('kassa');
   const form = document.getElementById('k-form');
   const opts = document.getElementById('k-opts');
-  const eur = n => n.toLocaleString('fi-FI', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2}) + ' €';
-  const brutto = n => Math.round(n * (1 + S.alv) * 100) / 100;
+  const eur = n => n.toLocaleString('fi-FI', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2}).replace(/\s/g, ' ') + ' €';
+  const hinta = l => K && l.kampanja ? l.kampanja : l.hinta;
+  const linkki = l => K && l.kampanja ? (l.holviKampanja || l.holvi) : l.holvi;
+  const jalkeen = l => K && l.kampanja ? `${S.kampanja.paiva} jälkeen ${eur(l.hinta)}` : '';
+  const RYHMA = { yritys: 'Yrityksille', henkilo: 'Yksityishenkilöille' };
 
-  S.liput.forEach(l => {
-    const lab = document.createElement('label');
-    lab.className = 'opt';
-    lab.innerHTML = `<input type="radio" name="lippuvalinta" value="${l.id}">
-      <div><div class="nm">${l.nimi}${l.tag ? `<span class="tag">${l.tag}</span>` : ''}</div><div class="al">${l.ali}</div></div>
-      <div class="pr"><b>${eur(l.netto)}</b>${S.alv ? `<span>+ alv ${String(S.alv*100).replace('.',',')} %</span>` : ''}</div>`;
-    opts.appendChild(lab);
+  /* ---------- Lippukortit (#cards) ---------- */
+  const cards = document.getElementById('cards');
+  if (cards) {
+    const piirra = ryhma => {
+      cards.dataset.ryhma = ryhma;
+      cards.innerHTML = S.liput.filter(l => l.ryhma === ryhma).map(l => `
+        <div class="card${l.tag ? ' feat' : ''}">
+          <div class="k">${l.tag ? l.tag.toUpperCase() : l.kicker}</div>
+          <div class="n">${l.kortti || l.nimi}</div>
+          ${K && l.kampanja ? `<div class="badge">Ennakkohinta ${S.kampanja.paiva} asti</div>` : ''}
+          <div class="p"><b>${eur(hinta(l))}</b><span>${l.yksikko}</span></div>
+          <div class="note">${K && l.kampanja ? (l.kampanjaNote ? l.kampanjaNote + ', ' : '') + jalkeen(l) : (l.note || '&nbsp;')}</div>
+          <p>${l.kuvaus}</p>
+          <button class="btn" data-osta="${l.id}">Osta lippu</button>
+        </div>`).join('');
+      document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-selected', b.dataset.ryhma === ryhma));
+      const n = document.getElementById('seg-note');
+      if (n) n.hidden = ryhma !== 'henkilo';
+    };
+    document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => piirra(b.dataset.ryhma)));
+    piirra('yritys');
+  }
+
+  /* ---------- Kassa ---------- */
+  ['yritys', 'henkilo'].forEach(r => {
+    const ls = S.liput.filter(l => l.ryhma === r);
+    if (!ls.length) return;
+    const h = document.createElement('div');
+    h.className = 'opt-h';
+    h.textContent = RYHMA[r];
+    opts.appendChild(h);
+    ls.forEach(l => {
+      const lab = document.createElement('label');
+      lab.className = 'opt';
+      lab.innerHTML = `<input type="radio" name="lippuvalinta" value="${l.id}">
+        <div><div class="nm">${l.nimi}${l.tag ? `<span class="tag">${l.tag}</span>` : ''}</div><div class="al">${l.ali}</div></div>
+        <div class="pr"><b>${eur(hinta(l))}</b>${jalkeen(l) ? `<span>${jalkeen(l)}</span>` : ''}</div>`;
+      opts.appendChild(lab);
+    });
   });
 
   function update(){
     const id = form.querySelector('[name=lippuvalinta]:checked').value;
     const l = S.liput.find(x => x.id === id);
+    const henkilo = l.ryhma === 'henkilo';
+    if (henkilo) form.querySelector('[name=maksutapa][value=nyt]').checked = true;
+    dlg.classList.toggle('henkilo', henkilo);
     const lasku = form.querySelector('[name=maksutapa]:checked').value === 'lasku';
-    const b = brutto(l.netto);
+    const b = hinta(l);
     dlg.classList.toggle('lasku', lasku);
     document.getElementById('k-s2').textContent = lasku ? '2 Laskutustiedot' : '2 Maksu Holvissa';
     document.getElementById('k-sum').textContent = eur(b);
-    document.getElementById('k-vat').textContent = S.alv ? `${eur(l.netto)} + alv ${String(S.alv*100).replace('.',',')} % (${eur(Math.round((b - l.netto)*100)/100)})` : 'Lopullinen hinta';
-    document.getElementById('k-save').textContent = l.saasto;
+    document.getElementById('k-vat').textContent = K && l.kampanja ? `Ennakkohinta ${S.kampanja.paiva} asti` : 'Lopullinen hinta';
+    document.getElementById('k-save').textContent = K && l.kampanja ? `${S.kampanja.paiva} jälkeen ${eur(l.hinta)}` : (l.saasto || '');
     const go = document.getElementById('k-go');
     go.textContent = `Maksa ${eur(b)} Holvissa`;
-    go.href = l.holvi;
-    document.getElementById('k-warn').style.display = (!lasku && l.holvi.startsWith('HOLVI_')) ? 'block' : 'none';
-    document.getElementById('k-lippu').value = l.nimi;
-    document.getElementById('k-summa').value = S.alv ? `${eur(l.netto)} + alv = ${eur(b)}` : eur(b);
+    go.href = linkki(l);
+    document.getElementById('k-warn').style.display = (!lasku && linkki(l).startsWith('HOLVI_')) ? 'block' : 'none';
+    document.getElementById('k-lippu').value = l.nimi + (K && l.kampanja ? ' (ennakkohinta)' : '');
+    document.getElementById('k-summa').value = eur(b);
     form.querySelectorAll('.inv input').forEach(i => i.required = lasku);
   }
 
@@ -67,7 +108,7 @@
     const b = e.target.closest('[data-osta]');
     if (b) open(b.dataset.osta);
   });
-  // Suora linkki kassaan, esim. puolustus.html#osta-molemmat
-  const h = location.hash.match(/^#osta-(\w+)$/);
-  if (h) open(h[1]);
+  // Suora linkki kassaan, esim. puolustus#osta-molemmat
+  const m = location.hash.match(/^#osta-(\w+)$/);
+  if (m) open(m[1]);
 })();
