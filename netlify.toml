@@ -13,3 +13,9 @@
   for = "/myyjat*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow, noarchive"
+
+# Kirsin QR-sivu: ei hakukoneisiin
+[[headers]]
+  for = "/qr*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
