@@ -50,6 +50,9 @@ input:focus,textarea:focus{outline:3px solid var(--sky2);border-color:var(--a)}
 .prod .p{font-weight:800;font-size:15px;white-space:nowrap}
 .prod .q{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .prod .q input{padding:8px;text-align:center;max-width:92px}
+.pg{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:8px 0 -4px}
+.pg span{font-weight:500;letter-spacing:0;text-transform:none;margin-left:6px}
+form.vain-henkilo .yr{display:none}
 .prod .q input:disabled{background:var(--bg);color:#9aa5b8}
 .tot{display:flex;justify-content:space-between;align-items:flex-end;border-top:2px dashed var(--line);padding-top:18px}
 .tot .l{font-weight:700}
@@ -109,6 +112,7 @@ footer a{color:var(--a)}
   <fieldset id="m-prods">
     <legend>Myydyt liput<small>Rastita kaikki, mitä myit tälle asiakkaalle. Hinnat ovat lopullisia, eikä niihin lisätä arvonlisäveroa.</small></legend>
     <!-- data-h = normaalihinta, data-hk = ennakkohinta 6.12. asti (kampanja.js), data-t = tapahtumat (p = puolustus, k = kasvu) -->
+    <div class="pg">Yrityksille</div>
     <label class="prod"><input type="checkbox" value="Puolustus yrityslippu" data-hk="250" data-h="390" data-t="p">
       <div><div class="n">Puolustusalan seminaari, yrityslippu</div><div class="s">14.1.2027 · 1 osallistuja</div></div>
       <div class="p">390 €</div><div class="q"><input type="number" min="1" value="1" aria-label="Kappalemäärä" disabled> kpl</div></label>
@@ -124,14 +128,24 @@ footer a{color:var(--a)}
     <label class="prod"><input type="checkbox" value="Talouskasvu 3 lippua" data-hk="600" data-h="1000" data-t="k">
       <div><div class="n">Talouskasvun seminaari, 3 lippua</div><div class="s">17.2.2027 · 3 osallistujaa</div></div>
       <div class="p">1 000 €</div><div class="q"><input type="number" min="1" value="1" aria-label="Kappalemäärä" disabled> kpl</div></label>
+    <div class="pg">Yksityishenkilöille <span>maksaja on yksityishenkilö, ei yritys</span></div>
+    <label class="prod"><input type="checkbox" value="Puolustus henkilölippu" data-r="henkilo" data-hk="140" data-h="190" data-t="p">
+      <div><div class="n">Puolustusalan seminaari, henkilölippu</div><div class="s">14.1.2027 · 1 osallistuja</div></div>
+      <div class="p">190 €</div><div class="q"><input type="number" min="1" value="1" aria-label="Kappalemäärä" disabled> kpl</div></label>
+    <label class="prod"><input type="checkbox" value="Talouskasvu henkilölippu" data-r="henkilo" data-hk="140" data-h="190" data-t="k">
+      <div><div class="n">Talouskasvun seminaari, henkilölippu</div><div class="s">17.2.2027 · 1 osallistuja</div></div>
+      <div class="p">190 €</div><div class="q"><input type="number" min="1" value="1" aria-label="Kappalemäärä" disabled> kpl</div></label>
+    <label class="prod"><input type="checkbox" value="Molemmat seminaarit, henkilölippu" data-r="henkilo" data-hk="250" data-h="350" data-t="pk">
+      <div><div class="n">Molemmat seminaarit, henkilölippu</div><div class="s">14.1. + 17.2.2027 · 1 osallistuja</div></div>
+      <div class="p">350 €</div><div class="q"><input type="number" min="1" value="1" aria-label="Kappalemäärä" disabled> kpl</div></label>
   </fieldset>
 
   <fieldset>
-    <legend>Asiakas ja laskutus<small>Laskutamme asiakasta näillä tiedoilla. Vahvistus lähtee yhteyshenkilön sähköpostiin.</small></legend>
+    <legend>Asiakas ja laskutus<small>Laskutamme asiakasta näillä tiedoilla. Vahvistus lähtee yhteyshenkilön sähköpostiin. <span id="m-hnote" hidden>Henkilölippujen laskutus menee yksityishenkilölle, joten yrityksen tietoja ei tarvita.</span></small></legend>
     <div class="grid">
-      <label class="f">Yrityksen nimi<input name="yritys" required autocomplete="organization"></label>
-      <label class="f">Y-tunnus<input name="ytunnus" required placeholder="1234567-8" pattern="\d{7}-\d"></label>
-      <label class="f full">Verkkolaskuosoite tai laskutussähköposti<input name="laskutusosoite" required></label>
+      <label class="f yr">Yrityksen nimi<input name="yritys" required autocomplete="organization"></label>
+      <label class="f yr">Y-tunnus<input name="ytunnus" required placeholder="1234567-8" pattern="\d{7}-\d"></label>
+      <label class="f full"><span id="m-lasku-lbl">Verkkolaskuosoite tai laskutussähköposti</span><input name="laskutusosoite" required></label>
       <label class="f">Yhteyshenkilön nimi<input name="yhteyshenkilo" required></label>
       <label class="f">Yhteyshenkilön sähköposti<input type="email" name="email" required></label>
       <label class="f full">Osallistujien nimet <em>voi täydentää myöhemmin</em><textarea name="osallistujat" rows="3"></textarea></label>
@@ -191,6 +205,13 @@ footer a{color:var(--a)}
     document.getElementById('m-lippu').value = items.join(', ');
     document.getElementById('m-summa').value = eur(sum);
     document.getElementById('m-tapahtuma').value = ['p', 'k'].filter(t => ev.has(t)).map(t => NIMI[t]).join(' + ');
+    // Pelkät henkilöliput: yrityksen tietoja ei tarvita
+    const valitut = rows.map(r => r.querySelector('input[type=checkbox]')).filter(c => c.checked);
+    const vainHenkilo = valitut.length > 0 && valitut.every(c => c.dataset.r === 'henkilo');
+    form.classList.toggle('vain-henkilo', vainHenkilo);
+    form.yritys.required = form.ytunnus.required = !vainHenkilo;
+    document.getElementById('m-hnote').hidden = !vainHenkilo;
+    document.getElementById('m-lasku-lbl').textContent = vainHenkilo ? 'Laskutussähköposti' : 'Verkkolaskuosoite tai laskutussähköposti';
     return sum;
   }
   form.addEventListener('input', update);
@@ -203,6 +224,7 @@ footer a{color:var(--a)}
     document.getElementById('m-err').style.display = 'none';
     document.getElementById('m-err2').style.display = 'none';
     if (!update()) { document.getElementById('m-err').style.display = 'block'; return; }
+    if (form.classList.contains('vain-henkilo')) { form.yritys.value = form.yhteyshenkilo.value + ' (yksityishenkilö)'; form.ytunnus.value = ''; }
     const f = new FormData(form);
     document.getElementById('m-subject').value = 'ULKOINEN MYYJÄ: laskupyyntö – ' + f.get('yritys') + ' – ' + f.get('summa') + ' – myyjä ' + f.get('myyja');
     try {
