@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lähipiirin liput | Kirsi Lehdon seminaarit</title>
+<!-- Kirsin lähipiirin alehintasivu: ei hakukoneisiin, ei sitemapiin, ei linkkejä muilta sivuilta -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a1a5c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1a5c;--blue:#1023AD;--green:#01784E;--wa:#128C4A;--ink:#14223f;--muted:#55627a;--line:#d6deea;--bg:#f2f4f8;--sans:Montserrat,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+header{background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 22px) 16px 22px}
+header .in,main,footer{max-width:720px;margin:0 auto}
+.badge{display:inline-block;background:#f2c94c;color:var(--navy);font-size:11px;font-weight:800;letter-spacing:.14em;padding:5px 9px;border-radius:4px}
+h1{margin:10px 0 6px;font-size:28px;font-weight:900;line-height:1.1}
+header p{margin:0;font-size:14px;line-height:1.55;color:#d6dcff}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.tabs .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs button{border:0;background:transparent;border-radius:9px;padding:11px 4px;font:800 14px var(--sans);color:var(--navy);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
+main{padding:14px 16px 10px}
+.grp{display:none;flex-direction:column;gap:12px}
+.grp.on{display:flex}
+.grp .lead{margin:2px 0 2px;font-size:13px;color:var(--muted);line-height:1.5}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.nm{font-weight:800;font-size:16px}
+.sm{font-weight:700;font-size:14px;color:var(--blue)}
+.mt{font-size:12px;color:var(--muted);margin-top:2px}
+.pr{font-weight:900;font-size:22px;white-space:nowrap}
+.acts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.a{border:0;border-radius:8px;padding:11px 4px;font:800 13px var(--sans);cursor:pointer}
+.a.qr{background:var(--navy);color:#fff}
+.a.wa{background:var(--wa);color:#fff}
+.a.cp{background:var(--bg);color:var(--navy);border:1px solid var(--line)}
+footer{padding:8px 16px calc(env(safe-area-inset-bottom) + 28px);font-size:13px;line-height:1.6;color:var(--muted)}
+footer h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin:14px 0 4px}
+footer ul{margin:0;padding-left:18px}
+dialog{border:0;padding:0;width:100%;max-width:100%;height:100%;max-height:100%;background:#fff}
+dialog::backdrop{background:rgba(10,26,92,.6)}
+.qv{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 16px;text-align:center}
+.qv .nm{font-size:20px} .qv .pr{font-size:30px}
+.qv .box{width:min(86vw,60vh,440px)}
+.qv .box svg{width:100%;height:auto;display:block}
+.qv .hint{font-size:14px;color:var(--muted)}
+.qv .close{margin-top:6px;border:0;background:var(--navy);color:#fff;font:800 15px var(--sans);padding:14px 28px;border-radius:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;font-weight:700;padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <span class="badge">VAIN KIRSIN LÄHIPIIRILLE</span>
+  <h1>Lähipiirin liput</h1>
+  <p>Täältä löydät seminaarilippujen lähipiirihinnat. Valitse lippu ja näytä ostajalle QR-koodi tai lähetä linkki WhatsAppissa. Ostaja maksaa lipun itse Holvissa kortilla, verkkopankissa tai MobilePaylla.</p>
+</div></header>
+
+<nav class="tabs" aria-label="Lipputyyppi"><div class="in" role="tablist">
+  <button type="button" role="tab" data-g="yritys" aria-selected="true">Yritykset</button>
+  <button type="button" role="tab" data-g="startup" aria-selected="false">Startupit</button>
+  <button type="button" role="tab" data-g="henkilo" aria-selected="false">Henkilöt</button>
+</div></nav>
+
+<main>
+  <section class="grp on" data-g="yritys">
+    <p class="lead">Yritys maksaa lipun. Kassalla kysytään yrityksen nimi ja Y-tunnus.</p>
+      <article class="card" data-id="yp">
+        <div class="ct"><div class="nm">Yrityslippu</div><div class="sm">Puolustusseminaari</div><div class="mt">to 14.1.2027 · 1 osallistuja</div></div>
+        <div class="pr">250 €</div>
+        <div class="acts">
+          <button type="button" class="a qr" data-act="qr">QR-koodi</button>
+          <button type="button" class="a wa" data-act="wa">WhatsApp</button>
+          <button type="button" class="a cp" data-act="cp">Kopioi linkki</button>
+        </div>
+      </article>
+      <article class="card" data-id="yk">
+        <div class="ct"><div class="nm">Yrityslippu</div><div class="sm">Talousseminaari</div><div class="mt">ke 17.2.2027 · 1 osallistuja</div></div>
+        <div class="pr">250 €</div>
+        <div class="acts">
+          <button type="button" class="a qr" data-act="qr">QR-koodi</button>
+          <button type="button" class="a wa" data-act="wa">WhatsApp</button>
+          <button type="button" class="a cp" data-act="cp">Kopioi linkki</button>
+        </div>
+      </article>
+      <article class="card" data-id="ym">
+        <div class="ct"><div class="nm">Yrityslippu</div><div class="sm">Molemmat seminaarit</div><div class="mt">14.1. + 17.2.2027 · 1 osallistuja</div></div>
+        <div class="pr">400 €</div>
+        <div class="acts">
+          <button type="button" class="a qr" data-act="qr">QR-koodi</button>
+          <button type="button" class="a wa" data-act="wa">WhatsApp</button>
+          <button type="button" class="a cp" data-act="cp">Kopioi linkki</button>
+        </div>
+      </article>
+      <article class="card" data-id="y5p">
+        <div class="ct"><div class="nm">5 yrityslippua</div><div class="sm">Puolustusseminaari</div><div class="mt">to 14.1.2027 · 200 € / hlö</div></div>
+        <div class="pr">1 000 €</div>
+        <div class="acts">
+          <button type="button" class="a qr" data-act="qr">QR-koodi</button>
+          <button type="button" class="a wa" data-act="wa">WhatsApp</button>
+          <button type="button" class="a cp" data-act="cp">Kopioi linkki</button>
+        </div>
+      </article>
+      <article class="card" data-id="y5k">
+        <div class="ct"><div class="nm">5 yrityslippua</div><div class="sm">Talousseminaari</div><div class="mt">ke 17.2.2027 · 200 € / hlö</div></div>
+        <div class="pr">1 000 €</div>
+        <div class="acts">
+          <button type="button" class="a qr" data-act="qr">QR-koodi</button>
+          <button type="button" class="a wa" data-act="wa">WhatsApp</button>
+          <button type="button" class="a cp" data-act="cp">Kopioi linkki</button>
+        </div>
+      </article>
+  </section>
+  <section class="grp" data-g="startup">
+    <p class="lead">Startup-yrityksille. Kassalla kysytään yrityksen nimi ja Y-tunnus.</p>
+      <article class="card" data-id="sp">
+        <div class="ct"><div class="nm">Startup-lippu</div><div class="sm">Puolustusseminaari</div><div class="mt">to 14.1.2027 · 1 osallistuja</div></div>
+        <div class="pr">140 €</div>
+        <div class="acts">
+          <button type="button" class="a qr" data-act="qr">QR-koodi</button>
+          <button type="button" class="a wa" data-act="wa">WhatsApp</button>
+          <button type="button" class="a cp" data-act="cp">Kopioi linkki</button>
+        </div>
+      </article>
+      <article class="card" data-id="sk">
+        <div class="ct"><div class="nm">Startup-lippu</div><div class="sm">Talousseminaari</div><div class="mt">ke 17.2.2027 · 1 osallistuja</div></div>
+        <div class="pr">140 €</div>
+        <div class="acts">
+          <button type="button" class="a qr" data-act="qr">QR-koodi</button>
+          <button type="button" class="a wa" data-act="wa">WhatsApp</button>
+          <button type="button" class="a cp" data-act="cp">Kopioi linkki</button>
+        </div>
+      </article>
+      <article class="card" data-id="sm">
+        <div class="ct"><div class="nm">Startup-lippu</div><div class="sm">Molemmat seminaarit</div><div class="mt">14.1. + 17.2.2027 · 1 osallistuja</div></div>
+        <div class="pr">250 €</div>
+        <div class="acts">
+          <button type="button" class="a qr" data-act="qr">QR-koodi</button>
+          <button type="button" class="a wa" data-act="wa">WhatsApp</button>
+          <button type="button" class="a cp" data-act="cp">Kopioi linkki</button>
+        </div>
+      </article>
+      <article class="card" data-id="s8p">
+        <div class="ct"><div class="nm">8 startup-lippua</div><div class="sm">Puolustusseminaari</div><div class="mt">to 14.1.2027 · 125 € / hlö</div></div>
+        <div class="pr">1 000 €</div>
+        <div class="acts">
+          <button type="button" class="a qr" data-act="qr">QR-koodi</button>
+          <button type="button" class="a wa" data-act="wa">WhatsApp</button>
+          <button type="button" class="a cp" data-act="cp">Kopioi linkki</button>
+        </div>
+      </article>
+      <article class="card" data-id="s8k">
+        <div class="ct"><div class="nm">8 startup-lippua</div><div class="sm">Talousseminaari</div><div class="mt">ke 17.2.2027 · 125 € / hlö</div></div>
+        <div class="pr">1 000 €</div>
+        <div class="acts">
+          <button type="button" class="a qr" data-act="qr">QR-koodi</button>
+          <button type="button" class="a wa" data-act="wa">WhatsApp</button>
+          <button type="button" class="a cp" data-act="cp">Kopioi linkki</button>
+        </div>
+      </article>
+  </section>
+  <section class="grp" data-g="henkilo">
+    <p class="lead">Yksityishenkilö maksaa lipun itse.</p>
+      <article class="card" data-id="hp">
+        <div class="ct"><div class="nm">Henkilölippu</div><div class="sm">Puolustusseminaari</div><div class="mt">to 14.1.2027 · 1 osallistuja</div></div>
+        <div class="pr">140 €</div>
+        <div class="acts">
+          <button type="button" class="a qr" data-act="qr">QR-koodi</button>
+          <button type="button" class="a wa" data-act="wa">WhatsApp</button>
+          <button type="button" class="a cp" data-act="cp">Kopioi linkki</button>
+        </div>
+      </article>
+      <article class="card" data-id="hk">
+        <div class="ct"><div class="nm">Henkilölippu</div><div class="sm">Talousseminaari</div><div class="mt">ke 17.2.2027 · 1 osallistuja</div></div>
+        <div class="pr">140 €</div>
+        <div class="acts">
+          <button type="button" class="a qr" data-act="qr">QR-koodi</button>
+          <button type="button" class="a wa" data-act="wa">WhatsApp</button>
+          <button type="button" class="a cp" data-act="cp">Kopioi linkki</button>
+        </div>
+      </article>
+      <article class="card" data-id="hm">
+        <div class="ct"><div class="nm">Henkilölippu</div><div class="sm">Molemmat seminaarit</div><div class="mt">14.1. + 17.2.2027 · 1 osallistuja</div></div>
+        <div class="pr">250 €</div>
+        <div class="acts">
+          <button type="button" class="a qr" data-act="qr">QR-koodi</button>
+          <button type="button" class="a wa" data-act="wa">WhatsApp</button>
+          <button type="button" class="a cp" data-act="cp">Kopioi linkki</button>
+        </div>
+      </article>
+  </section>
+</main>
+
+<footer>
+  <h2>Hyvä tietää</h2>
+  <ul>
+    <li>Hinnat ovat vain lähipiirin kautta myytäviä hintoja. Älä jaa tätä sivua tai linkkejä julkisesti somessa.</li>
+    <li>Erillistä lippua ei tule: ostaja saa kuitin sähköpostiin, ja osallistujan nimi on ovella osallistujalistalla.</li>
+    <li>Pakettien osallistujanimet voi ilmoittaa myöhemmin osoitteeseen kasvuntekijat@gmail.com.</li>
+    <li>Molemmat seminaarit: Museo Militaria, Tykkihalli, Vanhankaupunginkatu 19, Hämeenlinna, klo 13–16, kahvit 12.30.</li>
+  </ul>
+  <p>Kysyttävää? <a href="mailto:kasvuntekijat@gmail.com">kasvuntekijat@gmail.com</a></p>
+</footer>
+
+<dialog id="qv"><div class="qv">
+  <div><div class="nm" id="qv-nm"></div><div class="sm" id="qv-sm"></div></div>
+  <div class="pr" id="qv-pr"></div>
+  <div class="box" id="qv-box"></div>
+  <div class="hint">Skannaa puhelimen kameralla ja maksa lippu Holvissa.</div>
+  <button type="button" class="close" id="qv-close">Sulje</button>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<template id="qr-yp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0a1a5c" d="M2 2.5h7m1 0h1m3 0h7m4 0h1m1 0h2m3 0h7m-37 1h1m5 0h1m1 0h2m2 0h1m3 0h1m1 0h1m1 0h1m2 0h3m4 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h5m2 0h2m5 0h4m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h1m4 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h3m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m5 0h2m2 0h5m1 0h1m1 0h3m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m1 0h3m1 0h2m2 0h1m2 0h1m4 0h1m-28 1h1m1 0h2m1 0h3m3 0h1m6 0h1m2 0h1m1 0h1m6 0h1m2 0h1m1 0h2m-34 1h3m4 0h2m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m2 0h1m5 0h1m-36 1h1m1 0h1m3 0h5m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m5 0h3m1 0h1m-34 1h2m1 0h1m3 0h6m1 0h1m1 0h1m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m2 0h1m-33 1h3m1 0h1m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h3m-34 1h2m2 0h6m2 0h1m1 0h3m2 0h1m1 0h1m1 0h8m2 0h1m-37 1h1m2 0h4m2 0h1m2 0h3m1 0h1m2 0h1m4 0h1m1 0h1m1 0h1m3 0h1m1 0h1m-34 1h1m2 0h2m1 0h3m1 0h1m1 0h1m1 0h2m3 0h2m1 0h1m2 0h1m1 0h5m3 0h1m-34 1h4m1 0h1m2 0h1m2 0h1m2 0h1m2 0h2m2 0h5m2 0h1m1 0h4m-37 1h2m1 0h3m2 0h1m1 0h1m1 0h3m3 0h1m4 0h1m2 0h3m1 0h2m2 0h3m-37 1h3m1 0h1m1 0h2m1 0h2m2 0h1m3 0h2m1 0h1m3 0h4m1 0h1m1 0h1m1 0h4m-30 1h1m5 0h5m2 0h1m1 0h1m4 0h1m2 0h1m1 0h2m1 0h1m-35 1h1m4 0h1m2 0h2m2 0h1m1 0h1m1 0h5m4 0h1m1 0h2m1 0h2m3 0h1m-37 1h1m1 0h4m1 0h3m2 0h3m1 0h6m1 0h2m1 0h1m6 0h1m1 0h1m-36 1h1m1 0h6m2 0h2m4 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m3 0h1m-33 1h1m1 0h1m2 0h2m3 0h5m1 0h1m2 0h1m2 0h1m2 0h2m2 0h5m-36 1h1m1 0h1m1 0h2m1 0h1m2 0h6m2 0h1m5 0h1m4 0h1m1 0h1m1 0h1m1 0h1m-36 1h1m2 0h2m2 0h1m4 0h2m4 0h1m1 0h2m4 0h2m1 0h3m2 0h2m-36 1h1m1 0h5m1 0h2m2 0h1m3 0h4m1 0h1m1 0h1m4 0h3m1 0h3m-36 1h1m1 0h2m4 0h1m2 0h2m2 0h1m5 0h2m1 0h1m1 0h1m3 0h2m3 0h1m-34 1h2m2 0h2m1 0h2m1 0h3m3 0h1m1 0h6m2 0h5m1 0h3m-29 1h2m5 0h1m4 0h1m1 0h4m2 0h1m3 0h1m1 0h3m-37 1h7m1 0h9m1 0h1m1 0h1m7 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h5m1 0h3m5 0h1m1 0h3m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h3m2 0h1m2 0h3m1 0h1m2 0h1m1 0h6m1 0h2m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h3m2 0h1m3 0h1m1 0h1m1 0h4m1 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m2 0h3m1 0h2m1 0h1m1 0h2m2 0h2m2 0h1m1 0h2m-34 1h1m5 0h1m3 0h4m1 0h1m4 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h4m-35 1h7m1 0h2m1 0h3m2 0h2m4 0h1m1 0h4m4 0h5"/></svg>
+</template>
+<template id="qr-yk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0a1a5c" d="M2 2.5h7m1 0h1m1 0h2m3 0h2m1 0h3m3 0h1m3 0h1m1 0h7m-37 1h1m5 0h1m1 0h2m3 0h1m3 0h1m1 0h2m7 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h5m3 0h1m1 0h1m2 0h5m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m3 0h4m2 0h2m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h4m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m3 0h2m1 0h2m1 0h1m3 0h2m1 0h1m6 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h2m2 0h6m4 0h5m-28 1h1m2 0h7m1 0h3m1 0h1m6 0h2m3 0h1m1 0h1m2 0h1m1 0h3m-36 1h3m1 0h1m2 0h3m2 0h2m1 0h1m1 0h1m1 0h1m2 0h3m1 0h3m2 0h4m-33 1h1m2 0h3m1 0h2m2 0h5m4 0h1m3 0h3m2 0h1m1 0h1m1 0h1m-34 1h1m1 0h1m3 0h6m1 0h5m1 0h2m2 0h6m2 0h3m-36 1h1m1 0h1m1 0h3m3 0h1m1 0h1m1 0h2m3 0h1m2 0h2m1 0h3m1 0h2m4 0h1m-36 1h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m6 0h2m1 0h4m3 0h2m1 0h1m-31 1h2m6 0h4m1 0h2m1 0h2m3 0h5m1 0h3m1 0h1m-37 1h1m1 0h2m1 0h1m1 0h1m3 0h1m1 0h2m8 0h1m3 0h1m1 0h1m1 0h1m1 0h4m-36 1h1m3 0h2m1 0h4m1 0h3m1 0h2m1 0h1m4 0h2m1 0h4m2 0h1m1 0h1m-36 1h4m6 0h2m1 0h1m2 0h1m1 0h1m4 0h5m-29 1h1m1 0h1m2 0h5m1 0h1m2 0h1m1 0h1m1 0h3m1 0h3m2 0h1m3 0h1m2 0h1m1 0h1m-37 1h3m2 0h1m2 0h1m2 0h2m1 0h3m1 0h2m2 0h2m1 0h1m2 0h2m2 0h1m3 0h1m-37 1h4m2 0h2m2 0h1m1 0h2m3 0h1m1 0h2m3 0h1m1 0h7m-33 1h1m3 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h3m2 0h4m1 0h2m3 0h1m1 0h2m-36 1h3m2 0h3m1 0h1m1 0h6m3 0h2m1 0h2m1 0h6m1 0h1m1 0h2m-34 1h1m3 0h2m2 0h3m1 0h2m1 0h1m3 0h3m1 0h1m1 0h7m-35 1h1m1 0h1m3 0h2m1 0h1m2 0h2m1 0h1m1 0h1m4 0h3m1 0h1m3 0h2m3 0h2m-37 1h2m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m2 0h2m1 0h4m1 0h1m1 0h1m4 0h2m-34 1h2m2 0h5m1 0h4m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h2m1 0h3m-37 1h1m1 0h1m1 0h1m2 0h6m1 0h1m1 0h1m2 0h2m7 0h1m1 0h1m1 0h1m1 0h2m-36 1h1m1 0h1m3 0h2m2 0h1m2 0h3m4 0h1m1 0h2m1 0h1m1 0h6m1 0h2m-28 1h1m2 0h3m1 0h1m1 0h4m1 0h1m5 0h1m3 0h1m1 0h2m-36 1h7m1 0h3m1 0h4m1 0h3m1 0h3m4 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m2 0h1m2 0h1m3 0h1m1 0h4m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m1 0h6m1 0h2m1 0h2m2 0h3m2 0h6m2 0h1m-36 1h1m1 0h3m1 0h1m1 0h3m8 0h1m1 0h1m1 0h1m1 0h1m3 0h2m5 0h1m-37 1h1m1 0h3m1 0h1m3 0h5m2 0h1m3 0h4m1 0h1m5 0h1m3 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h1m1 0h3m2 0h1m7 0h1m1 0h1m1 0h3m-37 1h7m1 0h3m1 0h1m1 0h1m4 0h2m2 0h2m3 0h4m4 0h1"/></svg>
+</template>
+<template id="qr-ym"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0a1a5c" d="M2 2.5h7m6 0h6m3 0h4m2 0h1m1 0h7m-37 1h1m5 0h1m7 0h2m1 0h1m3 0h1m2 0h4m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h3m4 0h3m2 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m4 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m4 0h2m1 0h1m1 0h3m4 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m2 0h3m1 0h1m2 0h2m3 0h1m1 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h3m5 0h6m1 0h2m-25 1h1m1 0h5m2 0h1m1 0h2m2 0h2m2 0h1m3 0h1m1 0h3m2 0h5m-34 1h1m2 0h2m1 0h2m4 0h1m1 0h1m2 0h1m2 0h5m2 0h2m3 0h1m1 0h1m-33 1h1m1 0h2m3 0h1m4 0h2m1 0h1m1 0h1m5 0h3m3 0h5m-35 1h3m3 0h1m2 0h5m2 0h4m2 0h1m1 0h1m3 0h2m1 0h1m2 0h1m-34 1h2m1 0h3m1 0h1m3 0h2m1 0h1m1 0h1m2 0h4m1 0h1m1 0h2m1 0h1m1 0h3m-35 1h1m2 0h1m1 0h1m1 0h2m2 0h2m4 0h5m4 0h1m2 0h1m-32 1h2m2 0h1m1 0h2m2 0h1m3 0h2m2 0h1m3 0h1m3 0h2m1 0h5m1 0h2m-37 1h1m4 0h1m1 0h5m1 0h1m1 0h2m3 0h4m2 0h1m1 0h5m-33 1h3m1 0h3m2 0h2m2 0h1m1 0h1m2 0h1m4 0h1m1 0h2m3 0h3m1 0h3m-36 1h2m4 0h1m1 0h2m1 0h1m1 0h3m2 0h1m1 0h5m2 0h2m5 0h1m-36 1h3m1 0h1m1 0h1m1 0h3m1 0h2m3 0h2m6 0h5m1 0h3m1 0h2m-37 1h1m4 0h1m3 0h1m3 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m-37 1h1m2 0h2m1 0h2m3 0h2m3 0h2m1 0h2m1 0h1m1 0h3m2 0h2m1 0h1m1 0h1m-33 1h4m1 0h2m3 0h3m1 0h6m1 0h2m1 0h1m6 0h1m-29 1h5m2 0h1m2 0h3m3 0h2m1 0h2m1 0h2m1 0h4m1 0h2m-37 1h2m5 0h2m3 0h2m3 0h2m2 0h2m1 0h1m2 0h1m1 0h4m-29 1h1m1 0h1m3 0h2m2 0h3m2 0h2m3 0h2m2 0h1m1 0h3m1 0h3m-37 1h1m2 0h2m2 0h4m1 0h4m1 0h3m2 0h2m2 0h1m2 0h1m-30 1h1m1 0h2m1 0h2m1 0h1m3 0h1m2 0h3m3 0h1m3 0h1m1 0h1m1 0h1m2 0h5m-37 1h1m2 0h1m11 0h1m5 0h2m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m-36 1h1m1 0h1m2 0h4m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h8m1 0h1m-27 1h1m1 0h1m1 0h1m3 0h1m1 0h3m2 0h1m3 0h2m3 0h2m-34 1h7m3 0h3m1 0h3m1 0h1m1 0h2m3 0h1m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m6 0h2m3 0h4m2 0h1m1 0h1m3 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h5m1 0h2m2 0h1m1 0h1m1 0h2m1 0h8m1 0h2m-36 1h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h2m2 0h1m3 0h3m1 0h4m1 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m7 0h2m1 0h1m4 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h2m1 0h1m4 0h3m1 0h2m2 0h1m-37 1h7m1 0h2m2 0h2m2 0h2m4 0h1m1 0h4m4 0h1m1 0h3"/></svg>
+</template>
+<template id="qr-y5p"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0a1a5c" d="M2 2.5h7m3 0h5m1 0h3m4 0h1m1 0h1m2 0h1m1 0h7m-37 1h1m5 0h1m4 0h2m1 0h1m1 0h2m3 0h1m3 0h3m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m4 0h2m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m5 0h1m1 0h1m4 0h6m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m4 0h2m1 0h1m1 0h3m4 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m3 0h2m1 0h1m2 0h2m4 0h3m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h3m5 0h9m-25 1h1m1 0h5m2 0h1m1 0h1m1 0h1m1 0h2m2 0h1m3 0h1m1 0h1m1 0h2m1 0h5m-34 1h2m1 0h1m3 0h1m1 0h4m1 0h1m2 0h1m2 0h6m2 0h1m5 0h1m-34 1h1m2 0h3m2 0h1m4 0h2m1 0h1m1 0h1m3 0h1m1 0h3m2 0h1m1 0h4m-35 1h1m1 0h1m3 0h1m3 0h4m2 0h4m1 0h1m2 0h1m3 0h1m1 0h2m2 0h1m-34 1h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h3m-35 1h1m1 0h2m1 0h1m2 0h1m2 0h2m4 0h5m4 0h1m2 0h1m3 0h1m-32 1h4m2 0h1m2 0h1m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h5m2 0h1m-37 1h1m4 0h1m1 0h2m1 0h2m1 0h4m3 0h4m4 0h5m2 0h1m-35 1h2m2 0h2m1 0h2m2 0h2m1 0h1m2 0h1m4 0h1m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m-32 1h1m2 0h2m2 0h1m2 0h2m2 0h1m1 0h6m2 0h1m5 0h1m-36 1h5m1 0h2m1 0h3m1 0h1m3 0h2m1 0h1m4 0h5m1 0h2m2 0h2m-37 1h1m4 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h5m1 0h1m1 0h2m1 0h1m6 0h1m-37 1h1m2 0h2m1 0h1m5 0h1m3 0h2m2 0h1m1 0h1m1 0h3m2 0h2m1 0h3m-35 1h1m1 0h4m1 0h2m3 0h1m1 0h1m1 0h6m1 0h2m1 0h1m6 0h1m-33 1h1m2 0h5m3 0h2m1 0h3m3 0h1m2 0h1m1 0h8m1 0h2m-37 1h1m6 0h4m1 0h3m2 0h2m2 0h2m1 0h1m1 0h2m1 0h1m1 0h2m2 0h1m-36 1h2m3 0h2m1 0h2m1 0h1m1 0h4m2 0h2m1 0h1m1 0h3m1 0h1m1 0h3m1 0h3m-37 1h3m1 0h1m3 0h2m2 0h4m1 0h3m3 0h1m5 0h1m3 0h1m-34 1h1m2 0h1m1 0h4m6 0h3m2 0h2m3 0h1m1 0h3m5 0h2m-37 1h1m1 0h2m7 0h2m2 0h1m5 0h2m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m-36 1h1m4 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m4 0h1m2 0h8m1 0h1m-27 1h1m1 0h1m1 0h1m3 0h1m1 0h4m1 0h1m3 0h2m3 0h2m1 0h1m-36 1h7m4 0h2m2 0h2m1 0h1m1 0h3m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m1 0h3m4 0h2m3 0h2m1 0h1m4 0h1m3 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h4m3 0h1m2 0h1m1 0h1m2 0h10m1 0h2m-36 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h2m1 0h1m1 0h4m1 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m6 0h3m6 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h1m1 0h1m4 0h1m1 0h2m1 0h1m6 0h3m1 0h2m2 0h1m-37 1h7m1 0h2m1 0h3m2 0h2m4 0h1m1 0h4m1 0h1m2 0h1m1 0h3"/></svg>
+</template>
+<template id="qr-y5k"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0a1a5c" d="M2 2.5h7m5 0h2m1 0h4m4 0h1m1 0h2m3 0h7m-37 1h1m5 0h1m4 0h1m2 0h1m1 0h2m3 0h1m3 0h3m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m6 0h2m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h1m4 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h2m1 0h1m1 0h3m4 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h2m4 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m1 0h1m3 0h1m1 0h6m1 0h2m-25 1h1m1 0h5m4 0h3m1 0h2m2 0h1m2 0h4m1 0h2m1 0h5m-33 1h4m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m2 0h1m5 0h1m-34 1h2m1 0h3m2 0h2m3 0h2m1 0h1m1 0h1m3 0h1m1 0h3m2 0h1m3 0h2m-34 1h2m6 0h1m1 0h3m2 0h4m2 0h1m1 0h3m1 0h1m5 0h1m-35 1h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m2 0h4m1 0h1m1 0h2m1 0h5m-35 1h1m1 0h2m1 0h1m1 0h2m3 0h1m4 0h5m4 0h1m2 0h1m3 0h1m-35 1h1m2 0h1m1 0h2m1 0h2m2 0h3m2 0h1m2 0h1m4 0h2m2 0h4m2 0h1m-36 1h1m3 0h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h4m4 0h1m2 0h2m2 0h1m-35 1h2m2 0h2m6 0h1m1 0h1m2 0h1m3 0h2m1 0h2m2 0h4m1 0h1m1 0h1m-36 1h1m1 0h1m3 0h3m1 0h1m2 0h3m2 0h1m1 0h1m1 0h3m2 0h1m4 0h1m1 0h1m-36 1h3m1 0h1m1 0h1m1 0h3m2 0h1m3 0h2m5 0h4m1 0h1m1 0h1m1 0h4m-37 1h1m2 0h1m1 0h1m1 0h3m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h2m6 0h1m-37 1h1m1 0h3m1 0h1m4 0h2m3 0h2m2 0h1m1 0h1m1 0h4m1 0h2m1 0h3m-33 1h2m1 0h1m1 0h3m2 0h3m1 0h6m1 0h2m1 0h1m6 0h1m1 0h1m-35 1h1m4 0h3m1 0h1m1 0h6m6 0h1m2 0h2m1 0h4m2 0h1m-30 1h4m1 0h3m2 0h2m2 0h1m2 0h1m1 0h2m3 0h2m2 0h1m-35 1h1m1 0h4m2 0h1m1 0h2m1 0h3m2 0h2m1 0h1m2 0h2m1 0h1m1 0h3m1 0h3m-37 1h3m1 0h1m2 0h4m1 0h2m1 0h1m1 0h3m3 0h2m4 0h1m3 0h1m-34 1h1m4 0h2m4 0h2m2 0h3m2 0h2m2 0h2m1 0h1m1 0h1m5 0h2m-37 1h1m7 0h1m2 0h2m2 0h1m3 0h1m1 0h3m2 0h1m3 0h2m1 0h1m1 0h1m-36 1h1m1 0h1m2 0h4m1 0h2m1 0h1m1 0h1m1 0h1m4 0h1m2 0h8m1 0h1m-27 1h1m1 0h1m1 0h1m3 0h1m1 0h4m1 0h1m3 0h2m3 0h2m1 0h1m-36 1h7m2 0h1m1 0h6m1 0h1m1 0h1m4 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m1 0h2m4 0h3m3 0h4m2 0h1m1 0h1m3 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m3 0h11m1 0h2m-36 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h2m2 0h2m2 0h1m1 0h1m1 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m7 0h2m1 0h1m4 0h1m5 0h2m-37 1h1m5 0h1m2 0h1m1 0h2m3 0h1m1 0h1m1 0h2m1 0h1m4 0h1m1 0h1m1 0h2m2 0h1m-37 1h7m1 0h2m1 0h3m2 0h2m4 0h1m1 0h4m2 0h1m1 0h1m1 0h3"/></svg>
+</template>
+<template id="qr-sp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0a1a5c" d="M2 2.5h7m3 0h1m2 0h1m2 0h3m4 0h1m1 0h2m3 0h7m-37 1h1m5 0h1m7 0h4m3 0h1m2 0h4m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h2m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m5 0h1m1 0h1m4 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m4 0h2m1 0h1m1 0h3m4 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m6 0h2m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m4 0h1m2 0h9m1 0h1m-27 1h1m1 0h5m2 0h3m2 0h3m2 0h1m2 0h2m1 0h1m1 0h2m1 0h5m-33 1h4m5 0h5m2 0h1m2 0h1m1 0h4m2 0h1m3 0h1m1 0h1m-33 1h1m1 0h2m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1m3 0h1m1 0h3m2 0h1m1 0h1m1 0h2m-34 1h2m8 0h3m2 0h4m4 0h1m3 0h1m1 0h2m2 0h1m-34 1h2m1 0h1m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h3m-37 1h1m1 0h1m2 0h1m1 0h1m1 0h2m3 0h1m4 0h5m4 0h1m2 0h1m3 0h1m-36 1h1m3 0h4m1 0h1m3 0h1m1 0h1m2 0h1m3 0h1m2 0h1m1 0h1m1 0h5m2 0h1m-32 1h1m1 0h2m1 0h2m1 0h1m1 0h2m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m-33 1h4m1 0h2m2 0h1m2 0h1m2 0h1m2 0h1m4 0h1m1 0h1m4 0h3m1 0h1m1 0h1m-32 1h1m3 0h1m1 0h2m2 0h2m2 0h1m1 0h6m1 0h2m5 0h1m-36 1h2m2 0h1m1 0h1m2 0h2m1 0h2m3 0h2m6 0h5m2 0h2m1 0h2m-37 1h1m1 0h1m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h5m3 0h2m1 0h1m3 0h1m2 0h1m-37 1h1m2 0h2m1 0h1m4 0h2m3 0h2m2 0h1m1 0h1m1 0h4m1 0h2m1 0h1m1 0h1m-33 1h2m1 0h1m1 0h2m3 0h1m1 0h1m1 0h6m1 0h2m1 0h1m6 0h1m1 0h1m-35 1h1m2 0h1m1 0h4m2 0h6m6 0h1m2 0h2m2 0h3m2 0h1m-37 1h1m6 0h3m2 0h2m3 0h2m2 0h1m2 0h1m2 0h1m1 0h4m2 0h2m-37 1h2m1 0h2m1 0h1m2 0h1m1 0h1m3 0h2m2 0h1m2 0h1m2 0h2m2 0h4m1 0h1m-35 1h1m3 0h1m3 0h2m2 0h2m1 0h1m1 0h4m2 0h2m3 0h1m4 0h1m-34 1h1m1 0h1m2 0h2m5 0h1m2 0h3m2 0h2m3 0h1m1 0h3m2 0h1m2 0h2m-37 1h1m1 0h1m4 0h2m6 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m-36 1h1m4 0h4m1 0h1m2 0h1m1 0h1m1 0h1m4 0h1m2 0h10m-27 1h3m1 0h1m3 0h1m1 0h4m1 0h1m3 0h2m3 0h2m1 0h1m-36 1h7m3 0h3m2 0h2m1 0h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h4m3 0h2m1 0h1m4 0h1m3 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1m2 0h1m4 0h10m1 0h2m-36 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h2m2 0h2m1 0h2m1 0h1m1 0h4m1 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m6 0h3m1 0h1m4 0h1m5 0h2m-37 1h1m5 0h1m2 0h1m1 0h1m4 0h1m1 0h1m2 0h1m6 0h3m1 0h2m2 0h1m-37 1h7m1 0h2m1 0h3m2 0h2m1 0h1m2 0h1m1 0h4m4 0h1m1 0h3"/></svg>
+</template>
+<template id="qr-sk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0a1a5c" d="M2 2.5h7m2 0h3m1 0h1m2 0h3m1 0h2m1 0h3m1 0h2m1 0h7m-37 1h1m5 0h1m3 0h2m2 0h3m1 0h1m2 0h3m1 0h4m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m5 0h2m1 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h1m2 0h2m2 0h1m3 0h2m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h3m2 0h4m2 0h4m1 0h4m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m3 0h4m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m1 0h2m6 0h3m6 0h1m-29 1h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h2m2 0h1m2 0h2m1 0h1m-32 1h6m8 0h2m1 0h1m1 0h1m1 0h2m3 0h1m1 0h3m2 0h1m2 0h1m-36 1h1m1 0h1m1 0h3m1 0h2m2 0h2m1 0h1m1 0h2m1 0h1m2 0h2m2 0h1m2 0h3m1 0h2m-37 1h5m2 0h2m2 0h2m2 0h1m5 0h1m1 0h3m6 0h2m-32 1h1m3 0h2m1 0h1m1 0h1m4 0h2m1 0h3m2 0h3m1 0h3m2 0h1m1 0h2m-37 1h1m1 0h1m4 0h1m3 0h4m1 0h6m2 0h1m4 0h3m2 0h1m1 0h1m-36 1h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h3m2 0h3m1 0h2m1 0h1m1 0h3m1 0h3m-36 1h1m2 0h1m3 0h3m1 0h1m1 0h9m1 0h2m2 0h3m1 0h1m2 0h1m-36 1h2m4 0h2m2 0h1m2 0h2m3 0h4m1 0h1m2 0h6m1 0h2m-35 1h1m2 0h1m1 0h1m1 0h1m1 0h8m1 0h1m1 0h4m6 0h1m1 0h1m2 0h2m-37 1h2m4 0h2m4 0h7m1 0h3m2 0h1m2 0h2m1 0h2m2 0h2m-35 1h3m2 0h1m1 0h5m3 0h1m3 0h1m1 0h1m2 0h2m2 0h1m2 0h3m-36 1h1m1 0h1m2 0h2m2 0h4m2 0h1m4 0h2m1 0h4m1 0h1m1 0h1m1 0h2m1 0h1m-35 1h4m3 0h1m2 0h1m2 0h1m1 0h1m3 0h1m4 0h2m2 0h3m1 0h1m2 0h1m-35 1h5m3 0h1m1 0h2m2 0h2m1 0h2m3 0h1m3 0h3m5 0h1m-37 1h1m1 0h1m10 0h2m2 0h1m1 0h4m2 0h3m2 0h1m4 0h2m-37 1h3m3 0h1m2 0h3m1 0h1m5 0h1m1 0h2m1 0h8m1 0h1m2 0h1m-35 1h2m1 0h1m1 0h3m2 0h5m2 0h1m4 0h1m1 0h1m2 0h2m3 0h3m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h3m9 0h1m1 0h2m1 0h1m6 0h3m1 0h1m-36 1h3m1 0h1m1 0h2m4 0h1m1 0h1m1 0h10m1 0h2m3 0h1m2 0h1m-37 1h2m1 0h1m1 0h3m1 0h2m3 0h1m2 0h1m1 0h4m5 0h7m-27 1h1m1 0h1m3 0h1m1 0h1m4 0h1m1 0h6m3 0h2m1 0h2m-37 1h7m2 0h1m1 0h2m1 0h1m3 0h1m3 0h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h1m-37 1h1m5 0h1m1 0h2m1 0h5m1 0h2m1 0h2m2 0h1m1 0h1m1 0h1m3 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m4 0h1m1 0h3m2 0h2m2 0h2m1 0h6m-34 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h4m1 0h1m1 0h1m4 0h2m2 0h3m1 0h1m-36 1h1m1 0h3m1 0h1m2 0h2m3 0h2m3 0h1m2 0h1m2 0h3m1 0h1m1 0h2m1 0h3m-37 1h1m5 0h1m2 0h1m2 0h3m1 0h1m4 0h1m3 0h2m1 0h1m2 0h1m1 0h1m-34 1h7m1 0h1m1 0h1m1 0h4m1 0h1m2 0h2m2 0h2m2 0h1m4 0h1m1 0h2"/></svg>
+</template>
+<template id="qr-sm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0a1a5c" d="M2 2.5h7m3 0h1m1 0h2m1 0h4m4 0h1m1 0h1m2 0h1m1 0h7m-37 1h1m5 0h1m7 0h4m3 0h1m3 0h3m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h3m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h1m4 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h4m4 0h2m1 0h1m1 0h3m4 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h3m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m7 0h6m1 0h2m1 0h1m-27 1h1m1 0h5m4 0h3m1 0h2m2 0h1m3 0h1m1 0h1m1 0h2m1 0h5m-34 1h1m2 0h1m2 0h1m3 0h5m2 0h1m2 0h6m2 0h1m3 0h1m1 0h1m-34 1h2m1 0h4m1 0h2m3 0h2m1 0h1m1 0h1m5 0h3m2 0h1m1 0h1m1 0h2m-34 1h2m7 0h4m2 0h4m1 0h1m2 0h1m3 0h2m4 0h1m-35 1h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h5m-35 1h1m2 0h1m1 0h1m1 0h2m2 0h2m4 0h5m4 0h1m2 0h1m3 0h1m-35 1h1m3 0h3m1 0h1m4 0h2m2 0h1m6 0h1m1 0h1m1 0h5m2 0h1m-36 1h1m5 0h2m1 0h2m3 0h2m3 0h4m2 0h1m1 0h2m1 0h2m-31 1h3m1 0h1m2 0h1m2 0h1m2 0h1m2 0h1m3 0h2m1 0h1m2 0h1m1 0h3m1 0h3m-35 1h1m2 0h1m3 0h1m1 0h1m3 0h2m2 0h1m1 0h1m1 0h4m2 0h1m5 0h1m-36 1h2m1 0h2m1 0h5m1 0h2m3 0h2m5 0h6m3 0h4m-37 1h1m4 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m4 0h1m-37 1h1m1 0h3m1 0h1m4 0h2m3 0h2m2 0h1m1 0h1m1 0h4m1 0h2m1 0h3m-33 1h2m1 0h1m1 0h3m2 0h3m1 0h6m1 0h2m1 0h1m6 0h1m-30 1h1m1 0h3m3 0h1m2 0h3m6 0h1m2 0h2m1 0h4m1 0h2m-37 1h1m6 0h2m1 0h1m1 0h1m4 0h2m2 0h2m1 0h1m2 0h1m1 0h1m1 0h2m-33 1h1m2 0h2m1 0h1m1 0h4m1 0h4m2 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m-37 1h3m1 0h2m2 0h3m1 0h4m1 0h3m3 0h2m1 0h1m2 0h1m1 0h1m1 0h1m-34 1h1m1 0h2m1 0h3m3 0h2m2 0h3m3 0h1m3 0h1m1 0h1m1 0h1m3 0h4m-37 1h1m6 0h1m3 0h2m2 0h1m4 0h3m1 0h1m1 0h2m2 0h2m3 0h1m-36 1h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m4 0h1m2 0h2m1 0h7m-27 1h1m1 0h1m1 0h2m2 0h1m1 0h4m1 0h1m3 0h2m3 0h2m-34 1h7m3 0h3m2 0h2m1 0h1m1 0h1m7 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h1m4 0h4m3 0h4m4 0h1m3 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h1m2 0h1m3 0h4m1 0h6m1 0h2m-36 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h3m2 0h2m2 0h1m1 0h6m1 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m7 0h2m6 0h1m3 0h4m-37 1h1m5 0h1m2 0h1m6 0h1m1 0h2m1 0h1m1 0h2m3 0h1m3 0h2m2 0h1m-37 1h7m1 0h2m2 0h2m2 0h2m4 0h1m1 0h4m2 0h1m1 0h1m1 0h3"/></svg>
+</template>
+<template id="qr-s8p"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0a1a5c" d="M2 2.5h7m1 0h1m5 0h3m1 0h3m3 0h1m3 0h1m1 0h7m-37 1h1m5 0h1m1 0h2m1 0h1m1 0h1m3 0h1m1 0h2m3 0h1m3 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h4m1 0h1m2 0h1m1 0h1m2 0h5m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m3 0h4m2 0h2m2 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m2 0h2m1 0h1m2 0h2m1 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m3 0h2m1 0h2m1 0h1m3 0h1m1 0h2m2 0h1m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-28 1h1m4 0h5m3 0h4m1 0h1m-28 1h1m2 0h7m1 0h5m6 0h2m3 0h1m1 0h1m2 0h1m1 0h3m-36 1h1m3 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h3m1 0h3m2 0h1m1 0h2m-30 1h2m2 0h1m1 0h1m1 0h5m4 0h1m3 0h1m1 0h1m1 0h2m3 0h1m-34 1h1m1 0h1m1 0h8m1 0h5m1 0h1m1 0h1m1 0h1m1 0h4m2 0h3m-36 1h3m1 0h2m6 0h1m1 0h2m3 0h1m2 0h2m1 0h3m1 0h2m4 0h1m-37 1h2m1 0h3m2 0h3m4 0h1m6 0h2m1 0h4m3 0h2m-34 1h2m2 0h3m2 0h1m3 0h1m1 0h2m1 0h2m1 0h2m2 0h1m1 0h4m1 0h5m-37 1h4m1 0h1m1 0h1m2 0h2m1 0h1m9 0h1m3 0h1m2 0h2m1 0h2m-34 1h1m1 0h2m1 0h1m1 0h1m1 0h6m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m2 0h3m-35 1h4m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h3m4 0h1m-35 1h1m1 0h1m2 0h5m2 0h1m1 0h1m1 0h1m1 0h3m1 0h3m2 0h1m4 0h1m1 0h1m1 0h1m-37 1h2m1 0h1m1 0h1m2 0h1m5 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m-37 1h2m1 0h1m2 0h2m2 0h4m3 0h1m1 0h2m3 0h1m1 0h7m-28 1h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m2 0h3m2 0h2m3 0h1m1 0h1m-33 1h1m1 0h1m1 0h2m1 0h4m1 0h3m3 0h1m2 0h2m2 0h5m1 0h1m2 0h1m-34 1h2m2 0h2m1 0h7m1 0h1m3 0h3m3 0h2m1 0h4m1 0h1m-37 1h1m1 0h1m1 0h1m1 0h2m1 0h1m4 0h2m1 0h1m2 0h1m1 0h3m1 0h1m2 0h2m5 0h1m-37 1h3m1 0h2m1 0h1m4 0h1m4 0h2m2 0h3m1 0h1m1 0h1m1 0h1m1 0h2m-33 1h2m2 0h5m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h2m-37 1h1m1 0h3m2 0h1m1 0h4m1 0h1m1 0h1m11 0h1m1 0h3m1 0h2m-36 1h1m1 0h1m3 0h2m2 0h2m1 0h3m4 0h1m1 0h2m1 0h1m1 0h6m1 0h2m-28 1h1m2 0h2m2 0h1m1 0h4m1 0h1m5 0h1m3 0h1m1 0h1m-35 1h7m1 0h1m3 0h1m2 0h1m1 0h3m2 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m-37 1h1m5 0h1m1 0h2m3 0h2m1 0h1m2 0h1m3 0h1m1 0h1m1 0h2m3 0h1m2 0h1m-36 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h2m1 0h2m3 0h1m2 0h7m2 0h1m-36 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m4 0h1m1 0h6m2 0h2m3 0h1m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h5m2 0h1m3 0h4m1 0h1m5 0h2m2 0h1m-37 1h1m5 0h1m3 0h1m1 0h1m2 0h1m1 0h2m3 0h1m4 0h1m1 0h1m2 0h5m-37 1h7m1 0h5m1 0h1m4 0h2m2 0h2m2 0h2m1 0h2m1 0h1m2 0h1"/></svg>
+</template>
+<template id="qr-s8k"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0a1a5c" d="M2 2.5h7m3 0h1m1 0h7m4 0h1m1 0h2m3 0h7m-37 1h1m5 0h1m7 0h4m3 0h1m3 0h3m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m4 0h3m2 0h1m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m4 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h2m1 0h1m1 0h3m4 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m4 0h1m1 0h1m1 0h1m2 0h3m3 0h3m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m4 0h1m2 0h6m1 0h2m1 0h1m-27 1h1m1 0h5m4 0h1m2 0h3m2 0h1m3 0h1m1 0h3m2 0h5m-32 1h2m6 0h1m1 0h3m2 0h1m2 0h5m2 0h2m5 0h1m-34 1h2m1 0h2m3 0h2m3 0h2m1 0h1m1 0h1m3 0h1m1 0h3m6 0h2m-34 1h2m3 0h1m2 0h1m1 0h3m2 0h4m1 0h1m2 0h3m1 0h2m4 0h1m-35 1h3m1 0h3m1 0h2m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h5m-35 1h1m1 0h2m1 0h1m2 0h1m2 0h2m4 0h5m4 0h1m2 0h1m-32 1h2m2 0h4m6 0h2m2 0h1m7 0h2m2 0h4m1 0h2m-33 1h2m1 0h2m2 0h1m2 0h3m3 0h2m1 0h1m4 0h2m1 0h2m3 0h1m-36 1h6m1 0h1m1 0h1m1 0h4m2 0h1m3 0h2m1 0h1m2 0h5m1 0h3m-36 1h2m2 0h1m1 0h1m1 0h1m1 0h1m3 0h2m2 0h1m1 0h1m1 0h4m6 0h1m1 0h1m-36 1h3m1 0h1m1 0h2m1 0h2m1 0h2m3 0h2m6 0h5m1 0h1m3 0h2m-37 1h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h5m3 0h1m1 0h2m1 0h1m1 0h1m2 0h1m-37 1h1m2 0h2m1 0h1m4 0h2m3 0h2m2 0h1m1 0h1m1 0h4m1 0h2m1 0h1m1 0h1m-33 1h2m1 0h1m1 0h2m3 0h1m1 0h1m1 0h6m1 0h2m1 0h1m6 0h1m1 0h1m-36 1h2m4 0h4m2 0h2m1 0h3m4 0h1m1 0h2m1 0h2m1 0h4m2 0h1m-36 1h1m5 0h2m3 0h1m4 0h2m2 0h1m2 0h1m1 0h2m1 0h1m1 0h2m2 0h2m-36 1h1m1 0h1m2 0h1m1 0h2m1 0h1m3 0h2m2 0h2m3 0h2m2 0h1m1 0h3m1 0h1m1 0h1m-37 1h1m1 0h1m1 0h1m4 0h1m2 0h4m1 0h3m2 0h2m2 0h1m2 0h1m-30 1h1m1 0h1m2 0h3m4 0h1m2 0h3m2 0h2m2 0h2m1 0h1m1 0h1m1 0h2m1 0h3m-37 1h1m6 0h2m2 0h2m2 0h1m4 0h4m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m-36 1h1m1 0h1m2 0h4m1 0h2m1 0h1m1 0h1m1 0h1m4 0h1m2 0h8m1 0h1m-27 1h1m1 0h1m1 0h2m2 0h1m1 0h4m1 0h1m3 0h2m3 0h2m1 0h1m-36 1h7m4 0h2m2 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m1 0h2m5 0h2m3 0h2m1 0h1m4 0h1m3 0h2m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h1m1 0h6m2 0h1m1 0h1m1 0h4m1 0h6m1 0h2m-36 1h1m1 0h3m1 0h1m1 0h1m6 0h2m2 0h1m3 0h1m1 0h6m1 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h4m6 0h3m1 0h1m4 0h1m3 0h1m1 0h2m-37 1h1m5 0h1m2 0h1m1 0h2m3 0h1m1 0h2m1 0h1m2 0h1m3 0h1m3 0h2m2 0h1m-37 1h7m1 0h2m1 0h3m2 0h2m4 0h1m1 0h4m2 0h1m1 0h1m1 0h3"/></svg>
+</template>
+<template id="qr-hp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0a1a5c" d="M2 2.5h7m1 0h1m1 0h2m1 0h3m1 0h2m3 0h5m3 0h7m-37 1h1m5 0h1m1 0h2m6 0h1m1 0h1m1 0h1m2 0h3m2 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1m1 0h4m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m5 0h1m1 0h1m4 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h3m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h1m2 0h3m1 0h7m1 0h1m5 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m1 0h3m1 0h3m2 0h1m7 0h1m-28 1h1m1 0h2m1 0h3m3 0h1m2 0h1m3 0h1m2 0h1m1 0h1m6 0h1m2 0h1m1 0h2m-35 1h1m1 0h2m2 0h1m4 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m2 0h1m3 0h1m1 0h1m-36 1h1m2 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m5 0h2m1 0h1m1 0h1m-35 1h2m7 0h3m2 0h1m1 0h1m3 0h1m1 0h1m2 0h2m6 0h2m-33 1h3m1 0h3m1 0h1m3 0h2m1 0h1m1 0h1m2 0h4m1 0h1m1 0h2m1 0h5m-34 1h1m3 0h2m1 0h3m2 0h1m1 0h3m2 0h1m1 0h1m1 0h8m1 0h2m-34 1h2m1 0h1m5 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h3m1 0h1m3 0h1m1 0h2m-36 1h2m5 0h5m1 0h4m3 0h2m1 0h1m4 0h1m2 0h2m3 0h1m-37 1h2m4 0h1m1 0h1m2 0h2m1 0h1m2 0h1m2 0h3m1 0h6m1 0h1m1 0h3m-36 1h3m1 0h2m1 0h2m1 0h1m1 0h3m3 0h1m3 0h2m2 0h6m2 0h3m-37 1h2m1 0h2m1 0h5m2 0h1m3 0h2m1 0h1m3 0h4m1 0h1m3 0h4m-35 1h2m3 0h2m4 0h5m2 0h1m1 0h2m6 0h1m1 0h2m1 0h1m-35 1h2m3 0h2m1 0h2m2 0h1m1 0h1m1 0h2m1 0h2m4 0h4m1 0h2m3 0h1m-37 1h1m1 0h2m1 0h1m1 0h2m3 0h1m1 0h1m1 0h6m1 0h2m1 0h1m6 0h1m1 0h1m-34 1h2m2 0h2m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h4m3 0h1m-35 1h1m1 0h2m3 0h2m3 0h5m1 0h1m5 0h2m1 0h1m3 0h4m-35 1h1m2 0h1m1 0h1m4 0h1m1 0h4m2 0h2m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m1 0h1m-33 1h2m1 0h1m2 0h5m4 0h3m5 0h1m2 0h1m1 0h2m1 0h2m-36 1h2m1 0h3m1 0h3m1 0h2m3 0h4m1 0h1m1 0h1m4 0h2m4 0h1m-36 1h1m1 0h1m4 0h1m4 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h3m1 0h2m1 0h1m1 0h1m-33 1h1m2 0h2m1 0h6m3 0h1m1 0h3m1 0h2m2 0h9m-29 1h1m6 0h1m4 0h1m1 0h3m3 0h1m3 0h1m1 0h3m-37 1h7m1 0h2m1 0h6m1 0h1m1 0h1m7 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m1 0h1m1 0h5m1 0h3m3 0h1m1 0h1m1 0h3m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m3 0h3m3 0h1m2 0h6m1 0h1m1 0h6m1 0h2m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h2m2 0h1m2 0h4m1 0h4m1 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m2 0h3m1 0h2m1 0h1m1 0h2m2 0h2m2 0h1m1 0h1m1 0h1m-35 1h1m5 0h1m3 0h1m2 0h1m1 0h1m4 0h1m1 0h4m1 0h1m3 0h4m-35 1h7m1 0h2m1 0h3m2 0h2m4 0h1m1 0h4m4 0h5"/></svg>
+</template>
+<template id="qr-hk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0a1a5c" d="M2 2.5h7m1 0h1m2 0h1m1 0h3m1 0h2m3 0h5m3 0h7m-37 1h1m5 0h1m1 0h2m5 0h2m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h4m3 0h2m4 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m4 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m1 0h5m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h1m2 0h2m2 0h5m3 0h2m4 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m1 0h2m1 0h3m2 0h1m6 0h2m-28 1h1m1 0h2m1 0h3m3 0h1m1 0h2m3 0h1m2 0h3m4 0h1m1 0h1m2 0h1m1 0h2m-35 1h1m1 0h2m1 0h2m4 0h1m1 0h1m2 0h1m2 0h3m1 0h2m1 0h2m3 0h1m1 0h1m-36 1h1m5 0h1m2 0h4m1 0h1m1 0h2m3 0h1m1 0h2m3 0h6m-34 1h2m1 0h1m3 0h4m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h4m5 0h1m-33 1h3m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m2 0h4m1 0h1m1 0h2m1 0h1m1 0h3m-37 1h1m2 0h1m3 0h2m1 0h4m1 0h1m1 0h3m2 0h1m1 0h1m1 0h8m2 0h1m-36 1h1m1 0h2m1 0h1m3 0h1m1 0h2m2 0h1m2 0h1m1 0h2m1 0h1m3 0h1m3 0h1m1 0h1m-35 1h1m3 0h2m1 0h3m1 0h1m1 0h1m1 0h2m3 0h2m1 0h1m2 0h1m1 0h2m1 0h2m2 0h1m-36 1h2m4 0h1m2 0h6m2 0h1m2 0h3m1 0h2m1 0h3m3 0h3m-36 1h2m2 0h2m1 0h2m1 0h1m1 0h3m3 0h1m3 0h2m3 0h4m3 0h3m-37 1h2m1 0h2m1 0h1m2 0h5m3 0h2m5 0h4m1 0h1m2 0h2m1 0h2m-26 1h7m1 0h2m1 0h2m3 0h2m1 0h4m1 0h1m-35 1h2m3 0h2m1 0h2m2 0h1m1 0h1m1 0h5m4 0h1m1 0h2m1 0h2m3 0h1m-37 1h1m1 0h2m1 0h1m1 0h2m3 0h1m1 0h1m1 0h6m1 0h2m1 0h1m6 0h1m1 0h1m-36 1h8m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h2m4 0h2m1 0h1m3 0h1m-36 1h1m2 0h2m3 0h2m3 0h5m1 0h1m2 0h1m2 0h2m1 0h1m3 0h4m-36 1h1m2 0h1m1 0h2m2 0h4m1 0h3m2 0h1m5 0h1m2 0h3m1 0h1m1 0h1m1 0h1m-36 1h2m1 0h2m7 0h2m4 0h1m1 0h2m4 0h1m1 0h5m1 0h2m-36 1h2m1 0h4m1 0h5m3 0h4m1 0h1m6 0h3m3 0h1m-36 1h1m1 0h1m9 0h1m2 0h1m5 0h2m3 0h2m2 0h1m1 0h2m1 0h1m-33 1h1m2 0h2m1 0h2m1 0h3m3 0h1m1 0h6m2 0h9m-29 1h1m6 0h1m4 0h6m2 0h1m3 0h1m1 0h1m1 0h1m-37 1h7m1 0h1m2 0h2m2 0h2m1 0h1m1 0h2m6 0h1m1 0h1m1 0h1m1 0h3m-37 1h1m5 0h1m1 0h5m1 0h1m1 0h3m5 0h1m2 0h2m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h4m1 0h1m2 0h3m1 0h1m4 0h6m1 0h2m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h2m2 0h1m3 0h1m1 0h6m1 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h8m1 0h2m3 0h2m2 0h2m2 0h1m1 0h1m-33 1h1m5 0h1m3 0h4m1 0h1m3 0h2m1 0h2m1 0h1m3 0h1m1 0h2m1 0h1m-35 1h7m1 0h2m1 0h3m2 0h2m4 0h1m1 0h3m5 0h1m1 0h3"/></svg>
+</template>
+<template id="qr-hm"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="segno"><path class="qrline" stroke="#0a1a5c" d="M2 2.5h7m1 0h1m2 0h1m1 0h1m3 0h2m3 0h5m3 0h7m-37 1h1m5 0h1m1 0h2m1 0h1m6 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h4m1 0h2m3 0h1m1 0h2m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m7 0h1m4 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h3m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h2m1 0h2m2 0h6m2 0h3m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h6m1 0h2m2 0h1m7 0h1m-28 1h1m1 0h2m1 0h3m2 0h2m1 0h1m4 0h1m2 0h4m3 0h1m1 0h1m2 0h1m1 0h2m-36 1h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h1m2 0h6m1 0h2m3 0h1m1 0h1m-36 1h1m1 0h2m2 0h1m1 0h3m3 0h1m1 0h2m3 0h1m1 0h2m3 0h3m1 0h1m-33 1h2m5 0h1m1 0h3m2 0h1m1 0h1m3 0h1m1 0h1m2 0h2m1 0h1m2 0h1m2 0h1m-33 1h3m1 0h3m1 0h2m2 0h2m1 0h1m1 0h1m2 0h4m3 0h2m1 0h1m1 0h3m-34 1h2m2 0h2m1 0h3m2 0h1m1 0h3m2 0h1m1 0h1m1 0h8m2 0h1m-36 1h1m1 0h2m1 0h1m3 0h1m1 0h3m1 0h1m2 0h1m4 0h1m1 0h1m1 0h1m3 0h1m1 0h1m-31 1h2m1 0h2m2 0h1m1 0h4m3 0h4m2 0h1m1 0h5m-30 1h2m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m2 0h2m2 0h6m1 0h1m1 0h2m-35 1h3m1 0h2m1 0h1m5 0h1m4 0h1m4 0h1m2 0h6m1 0h4m-37 1h3m1 0h1m1 0h1m2 0h2m2 0h1m3 0h2m5 0h4m1 0h1m4 0h3m-26 1h1m1 0h5m1 0h2m1 0h2m4 0h1m1 0h1m1 0h2m1 0h1m-35 1h2m3 0h2m1 0h2m2 0h1m1 0h1m1 0h5m1 0h1m2 0h1m1 0h2m1 0h2m3 0h1m-37 1h1m1 0h4m1 0h3m2 0h3m1 0h5m2 0h2m1 0h1m6 0h1m1 0h1m-34 1h6m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m3 0h1m-36 1h2m1 0h3m2 0h1m1 0h1m4 0h3m1 0h1m2 0h1m2 0h1m2 0h2m2 0h3m-31 1h1m1 0h1m1 0h4m1 0h4m2 0h2m4 0h2m1 0h1m1 0h3m1 0h1m-34 1h2m1 0h1m3 0h1m2 0h1m1 0h2m4 0h4m3 0h2m2 0h1m1 0h1m2 0h2m-36 1h6m2 0h2m1 0h2m3 0h4m1 0h1m5 0h8m-36 1h1m2 0h1m8 0h1m2 0h1m4 0h3m3 0h1m3 0h2m3 0h1m-34 1h2m2 0h1m2 0h6m3 0h1m1 0h6m2 0h5m1 0h3m-29 1h1m4 0h1m1 0h1m4 0h1m1 0h4m2 0h1m3 0h1m1 0h3m-37 1h7m1 0h9m1 0h1m1 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m-37 1h1m5 0h1m1 0h5m1 0h1m1 0h3m5 0h1m2 0h2m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m4 0h1m4 0h1m2 0h1m1 0h3m2 0h1m1 0h6m1 0h2m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h2m2 0h2m1 0h2m1 0h1m1 0h4m1 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m2 0h3m1 0h2m1 0h1m1 0h2m2 0h2m2 0h1m1 0h1m1 0h1m-35 1h1m5 0h1m3 0h2m1 0h1m1 0h1m3 0h1m2 0h1m1 0h2m3 0h1m1 0h2m1 0h1m-35 1h7m1 0h2m1 0h3m2 0h2m4 0h1m1 0h3m2 0h1m2 0h1m1 0h3"/></svg>
+</template>
+
+<script>
+(() => {
+  const D = {"yp": {"g": "yritys", "id": "yp", "t": "Yrityslippu", "s": "Puolustusseminaari", "meta": "to 14.1.2027 · 1 osallistuja", "p": 250, "url": "https://holvi.com/shop/kirsilehto/product/3852aada31a63b025700da22aad42f1a/"}, "yk": {"g": "yritys", "id": "yk", "t": "Yrityslippu", "s": "Talousseminaari", "meta": "ke 17.2.2027 · 1 osallistuja", "p": 250, "url": "https://holvi.com/shop/kirsilehto/product/c579592f470da53187966df5961003b4/"}, "ym": {"g": "yritys", "id": "ym", "t": "Yrityslippu", "s": "Molemmat seminaarit", "meta": "14.1. + 17.2.2027 · 1 osallistuja", "p": 400, "url": "https://holvi.com/shop/kirsilehto/product/ffb46067651629cdbeb3f9a960759d88/"}, "y5p": {"g": "yritys", "id": "y5p", "t": "5 yrityslippua", "s": "Puolustusseminaari", "meta": "to 14.1.2027 · 200 € / hlö", "p": 1000, "url": "https://holvi.com/shop/kirsilehto/product/7c65a08395771930d25beaa69a11d317/"}, "y5k": {"g": "yritys", "id": "y5k", "t": "5 yrityslippua", "s": "Talousseminaari", "meta": "ke 17.2.2027 · 200 € / hlö", "p": 1000, "url": "https://holvi.com/shop/kirsilehto/product/735ba54112b026e424acff08afabcdc4/"}, "sp": {"g": "startup", "id": "sp", "t": "Startup-lippu", "s": "Puolustusseminaari", "meta": "to 14.1.2027 · 1 osallistuja", "p": 140, "url": "https://holvi.com/shop/kirsilehto/product/92041a22979f7ac4130fda540cf2d9cf/"}, "sk": {"g": "startup", "id": "sk", "t": "Startup-lippu", "s": "Talousseminaari", "meta": "ke 17.2.2027 · 1 osallistuja", "p": 140, "url": "https://holvi.com/shop/kirsilehto/product/38165261dffb7d3b2667a5a6893917e0/"}, "sm": {"g": "startup", "id": "sm", "t": "Startup-lippu", "s": "Molemmat seminaarit", "meta": "14.1. + 17.2.2027 · 1 osallistuja", "p": 250, "url": "https://holvi.com/shop/kirsilehto/product/ff0fbb4d57388736e3003a077f3ccbd2/"}, "s8p": {"g": "startup", "id": "s8p", "t": "8 startup-lippua", "s": "Puolustusseminaari", "meta": "to 14.1.2027 · 125 € / hlö", "p": 1000, "url": "https://holvi.com/shop/kirsilehto/product/5ba120f954b9130151d5f4fc091b2adb/"}, "s8k": {"g": "startup", "id": "s8k", "t": "8 startup-lippua", "s": "Talousseminaari", "meta": "ke 17.2.2027 · 125 € / hlö", "p": 1000, "url": "https://holvi.com/shop/kirsilehto/product/14ea703543c8675b5d340fe67d2f6c56/"}, "hp": {"g": "henkilo", "id": "hp", "t": "Henkilölippu", "s": "Puolustusseminaari", "meta": "to 14.1.2027 · 1 osallistuja", "p": 140, "url": "https://holvi.com/shop/kirsilehto/product/10bbf6e0428258433438f908c2bec639/"}, "hk": {"g": "henkilo", "id": "hk", "t": "Henkilölippu", "s": "Talousseminaari", "meta": "ke 17.2.2027 · 1 osallistuja", "p": 140, "url": "https://holvi.com/shop/kirsilehto/product/a310f08fe30fa63e03e12d09d42d8e1b/"}, "hm": {"g": "henkilo", "id": "hm", "t": "Henkilölippu", "s": "Molemmat seminaarit", "meta": "14.1. + 17.2.2027 · 1 osallistuja", "p": 250, "url": "https://holvi.com/shop/kirsilehto/product/8607ab600117b49e572edd89265840e2/"}};
+  const toast = t => { const e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 1800); };
+  const msg = d => `Hei! Tässä linkki lippuun: ${d.t}, ${d.s} (${d.meta.split(' · ')[0]}), ${d.p} €. Kirsi Lehdon kansallinen seminaari Museo Militariassa Hämeenlinnassa. Maksu Holvissa: ${d.url}`;
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('.grp').forEach(g => g.classList.toggle('on', g.dataset.g === b.dataset.g));
+    try { localStorage.setItem('lp-tab', b.dataset.g); } catch (e) {}
+  }));
+  try { const t = localStorage.getItem('lp-tab'); if (t) document.querySelector(`.tabs button[data-g="${t}"]`)?.click(); } catch (e) {}
+  const qv = document.getElementById('qv');
+  document.getElementById('qv-close').addEventListener('click', () => qv.close());
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const d = D[b.closest('.card').dataset.id];
+    if (b.dataset.act === 'qr') {
+      document.getElementById('qv-nm').textContent = d.t;
+      document.getElementById('qv-sm').textContent = d.s + ' · ' + d.meta.split(' · ')[0];
+      document.getElementById('qv-pr').textContent = d.p.toLocaleString('fi-FI') + ' €';
+      document.getElementById('qv-box').innerHTML = document.getElementById('qr-' + d.id).innerHTML;
+      qv.showModal();
+    } else if (b.dataset.act === 'wa') {
+      location.href = 'https://wa.me/?text=' + encodeURIComponent(msg(d));
+    } else {
+      try { await navigator.clipboard.writeText(d.url); toast('Linkki kopioitu'); }
+      catch (err) { prompt('Kopioi linkki:', d.url); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

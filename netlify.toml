@@ -19,3 +19,9 @@
   for = "/qr*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow, noarchive"
+
+# Kirsin lähipiirin alehintasivu: ei hakukoneisiin
+[[headers]]
+  for = "/lahipiiri*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
