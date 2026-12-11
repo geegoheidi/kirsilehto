@@ -66,7 +66,7 @@ window.SEMINAARI = {
 </script>
 
 <script src="/kampanja.js?v=20261124a"></script>
-<link rel="stylesheet" href="/kirsi.css?v=20261211a">
+<link rel="stylesheet" href="/kirsi.css?v=20261211b">
 </head>
 <body>
 
@@ -261,12 +261,23 @@ window.SEMINAARI = {
 
     <fieldset class="opts" id="k-opts"><legend class="lbl">Lippu</legend></fieldset>
 
-    <div>
-      <div class="lbl" id="pay-lbl">Miten maksat?</div>
-      <div class="pay" role="radiogroup" aria-labelledby="pay-lbl">
-        <label><input type="radio" name="maksutapa" value="nyt" checked><b>Maksa verkossa Holvissa ↗</b><span>Siirryt maksusivulle: kortti, verkkopankki tai MobilePay</span></label>
-        <label class="lasku-opt"><input type="radio" name="maksutapa" value="lasku"><b>Lasku yritykselle</b><span>14 pv netto, myös verkkolasku</span></label>
+    <div class="pay" hidden>
+      <input type="radio" name="maksutapa" value="nyt" checked>
+      <input type="radio" name="maksutapa" value="lasku">
+    </div>
+
+    <div class="tot">
+      <div><div style="font-weight:700;font-size:15px">Yhteensä</div><div class="sv" id="k-save"></div></div>
+      <div><div class="sum" id="k-sum"></div><div class="vat" id="k-vat"></div></div>
+    </div>
+
+    <div class="pay2go">
+      <div class="lbl">Miten maksat?</div>
+      <div class="pay2">
+        <a class="paybtn holvi" id="k-go" href="#"><span>Maksa verkossa ↗</span><small>Kortti, verkkopankki tai MobilePay</small></a>
+        <button type="button" class="paybtn lasku-opt" id="k-lasku"><span>Lasku yritykselle</span><small>14 pv netto, myös verkkolasku</small></button>
       </div>
+      <p class="payinfo">Verkkomaksu avautuu Holvin turvalliselle maksusivulle. Saat kuitin sähköpostiin, ja nimesi on ovella osallistujalistalla.</p>
     </div>
 
     <div class="inv">
@@ -277,21 +288,9 @@ window.SEMINAARI = {
       <label class="full">Osallistujien nimet <span class="opt-note">voi täydentää myöhemmin</span><textarea name="osallistujat" rows="2"></textarea></label>
     </div>
 
-    <div class="tot">
-      <div><div style="font-weight:700;font-size:15px">Yhteensä</div><div class="sv" id="k-save"></div></div>
-      <div><div class="sum" id="k-sum"></div><div class="vat" id="k-vat"></div></div>
-    </div>
 
-    <div class="holvi-info go" aria-live="polite">
-      <b>Näin maksu etenee</b>
-      <ol>
-        <li>Siirryt Holvin turvalliselle maksusivulle (holvi.com).</li>
-        <li>Täytä osallistujan nimi ja maksa kortilla, verkkopankissa tai MobilePaylla.</li>
-        <li>Saat kuitin sähköpostiin. Erillistä lippua ei tarvita, sillä nimesi on ovella osallistujalistalla.</li>
-      </ol>
-    </div>
-    <a class="btn k-cta go" id="k-go" href="#">Maksa</a>
     <button class="btn k-cta send" type="submit">Lähetä laskupyyntö</button>
+    <button type="button" class="back send" id="k-back">← Takaisin maksutapoihin</button>
     <div class="hnote">Henkilölippu maksetaan itse kortilla, verkkopankissa tai MobilePaylla. Jos yritys maksaa, valitse yrityslippu.</div>
     <div class="warn" id="k-warn">Holvi-linkki puuttuu vielä tältä lipulta (asetukset sivun alussa).</div>
     <div class="err" id="k-err">Lähetys ei onnistunut. Lähetä tiedot sähköpostilla: <a href="mailto:kasvuntekijat@gmail.com">kasvuntekijat@gmail.com</a></div>
@@ -308,6 +307,6 @@ window.SEMINAARI = {
   </div>
 </dialog>
 
-<script src="/kassa.js?v=20261211a"></script>
+<script src="/kassa.js?v=20261211b"></script>
 </body>
 </html>

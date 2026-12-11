@@ -592,3 +592,21 @@ html.k-ohi .k-off{display:revert}
 .holvi-info ol{margin:0;padding-left:18px}
 .holvi-info li+li{margin-top:2px}
 .kassa .go span{margin-left:4px}
+
+/* Kassa: maksutapa suoraan kahtena nappina */
+.pay2go{display:flex;flex-direction:column;gap:8px}
+.pay2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.paybtn{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:72px;padding:14px 16px;border-radius:8px;font:800 16px var(--sans);text-align:left;text-decoration:none;cursor:pointer;border:2px solid var(--a)}
+.paybtn small{font-size:12px;font-weight:500;line-height:1.35}
+.paybtn.holvi{background:var(--a);color:#fff}
+.paybtn.holvi small{color:rgba(255,255,255,.85)}
+.paybtn.holvi:hover{background:var(--a-d);border-color:var(--a-d)}
+.paybtn.lasku-opt{background:#fff;color:var(--a)}
+.paybtn.lasku-opt small{color:var(--muted)}
+.paybtn.lasku-opt:hover{background:var(--bg)}
+.payinfo{margin:0;font-family:var(--sans);font-size:12px;line-height:1.5;color:var(--muted)}
+.kassa.lasku .pay2go{display:none}
+.kassa.henkilo .pay2{grid-template-columns:1fr}
+.kassa .back{display:none;border:0;background:none;font:700 14px var(--sans);color:var(--a);cursor:pointer;padding:6px;align-self:center}
+.kassa.lasku .back{display:block}
+@media (max-width:560px){.pay2{grid-template-columns:1fr}}

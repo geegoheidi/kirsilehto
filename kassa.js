@@ -68,7 +68,6 @@
     document.getElementById('k-vat').textContent = K && l.kampanja ? `Ennakkohinta ${S.kampanja.paiva} asti` : 'Lopullinen hinta';
     document.getElementById('k-save').textContent = K && l.kampanja ? `${S.kampanja.paiva} jälkeen ${eur(l.hinta)}` : (l.saasto || '');
     const go = document.getElementById('k-go');
-    go.innerHTML = 'Siirry maksamaan Holviin <span aria-hidden="true">→</span>';
     go.setAttribute('aria-label', `Siirry maksamaan ${eur(b)} Holviin`);
     go.href = linkki(l);
     document.getElementById('k-warn').style.display = (!lasku && linkki(l).startsWith('HOLVI_')) ? 'block' : 'none';
@@ -88,6 +87,9 @@
   }
 
   form.addEventListener('change', update);
+  const valitse = v => { form.querySelector(`[name=maksutapa][value=${v}]`).checked = true; update(); };
+  document.getElementById('k-lasku').addEventListener('click', () => { valitse('lasku'); form.querySelector('.inv input')?.focus(); });
+  document.getElementById('k-back').addEventListener('click', () => valitse('nyt'));
   document.getElementById('k-go').addEventListener('click', e => {
     if (e.currentTarget.getAttribute('href').startsWith('HOLVI_')) e.preventDefault();
   });
