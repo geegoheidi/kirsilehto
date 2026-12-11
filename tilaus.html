@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a1a5c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<title>Lipun tilaus | Kirsi Lehdon seminaarit</title>
+<!-- Lähipiirin ostajan tilaussivu (avataan osoitteella /tilaus#<Holvi-tuotteen tunnus>).
+     Ei hakukoneisiin. Laskupyyntö menee samaan Netlify-lomakkeeseen kuin seminaarisivujen kassassa (laskupyynto),
+     joten ilmoitus kasvuntekijat@gmail.com-osoitteeseen ja vahvistus ostajalle toimivat samalla tavalla. -->
+<style>
+:root{--a:#1023AD;--a-d:#0b1880;--ink:#14223f;--muted:#55627a;--line:#d6deea;--bg:#f2f4f8;--soft:#eef2ff;--sans:Montserrat,system-ui,sans-serif}
+body.kasvu{--a:#01784E;--a-d:#015c3c;--soft:#eaf6f0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.top{background:var(--a);color:#fff;padding:calc(env(safe-area-inset-top) + 22px) 16px 26px}
+.top .in,.wrap{max-width:560px;margin:0 auto}
+.k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+h1{margin:8px 0 4px;font-size:26px;font-weight:900;line-height:1.15}
+.top p{margin:0;font-size:14px;line-height:1.5;opacity:.92}
+.wrap{padding:16px 16px calc(env(safe-area-inset-bottom) + 32px);display:flex;flex-direction:column;gap:16px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.nm{font-weight:800;font-size:17px} .sm{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45}
+.pr{font-weight:900;font-size:28px;white-space:nowrap}
+.lbl{font-weight:700;font-size:15px;margin:0 0 8px}
+.pay2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pay2.one{grid-template-columns:1fr}
+.paybtn{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:72px;padding:14px 16px;border-radius:8px;font:800 16px var(--sans);text-align:left;text-decoration:none;cursor:pointer;border:2px solid var(--a)}
+.paybtn small{font-size:12px;font-weight:500;line-height:1.35}
+.paybtn.holvi{background:var(--a);color:#fff} .paybtn.holvi small{color:rgba(255,255,255,.85)}
+.paybtn.holvi:hover{background:var(--a-d)}
+.paybtn.lasku{background:#fff;color:var(--a)} .paybtn.lasku small{color:var(--muted)}
+.info{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+form{display:none;flex-direction:column;gap:12px}
+body.lasku form{display:flex} body.lasku .pay{display:none}
+.inv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--soft);border-radius:8px;padding:14px}
+.inv label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+.inv .full{grid-column:1/-1}
+.inv em{font-style:normal;font-weight:400;color:var(--muted)}
+input,textarea{font:400 15px var(--sans);border:1px solid #b9c7d6;border-radius:6px;padding:11px 12px;color:var(--ink);background:#fff;width:100%}
+.send{border:0;background:var(--a);color:#fff;font:800 15px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:17px;border-radius:8px;cursor:pointer}
+.back{border:0;background:none;font:700 14px var(--sans);color:var(--a);cursor:pointer;padding:6px}
+.err{display:none;color:#a12a2a;font-size:14px}
+.done{display:none;text-align:center} body.sent .done{display:block} body.sent .pay, body.sent form{display:none}
+.done h2{margin:8px 0;font-size:22px} .done p{margin:0;color:var(--muted);line-height:1.6}
+.ok{width:52px;height:52px;border-radius:50%;background:#2e7d4f;margin:0 auto;position:relative}
+.ok::after{content:"";position:absolute;left:19px;top:12px;width:12px;height:22px;border:solid #fff;border-width:0 4px 4px 0;transform:rotate(45deg)}
+.facts{font-size:13px;line-height:1.7;color:var(--muted)}
+.facts b{color:var(--ink)}
+.missing{text-align:center;padding:40px 16px}
+@media (max-width:520px){.pay2,.inv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="k" id="t-k">Kirsi Lehdon seminaarit</div>
+  <h1 id="t-h">Lipun tilaus</h1>
+  <p id="t-p"></p>
+</div></div>
+
+<div class="wrap" id="t-main">
+  <div class="box">
+    <div class="row">
+      <div><div class="nm" id="t-nm"></div><div class="sm" id="t-sm"></div></div>
+      <div class="pr" id="t-pr"></div>
+    </div>
+  </div>
+
+  <div class="box pay">
+    <p class="lbl">Miten maksat?</p>
+    <div class="pay2" id="t-pay2">
+      <a class="paybtn holvi" id="t-holvi" href="#"><span>Maksa verkossa ↗</span><small>Kortti, verkkopankki tai MobilePay</small></a>
+      <button type="button" class="paybtn lasku" id="t-lasku"><span>Lasku yritykselle</span><small>14 pv netto, myös verkkolasku</small></button>
+    </div>
+    <p class="info">Verkkomaksu avautuu Holvin turvalliselle maksusivulle. Saat kuitin sähköpostiin, ja nimesi on ovella osallistujalistalla.</p>
+  </div>
+
+  <form class="box" name="laskupyynto" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="t-form">
+    <input type="hidden" name="form-name" value="laskupyynto">
+    <p hidden><label>Älä täytä: <input name="bot-field"></label></p>
+    <input type="hidden" name="tapahtuma" id="f-tap">
+    <input type="hidden" name="lippu" id="f-lippu">
+    <input type="hidden" name="summa" id="f-summa">
+    <p class="lbl">Laskutustiedot</p>
+    <div class="inv">
+      <label>Yrityksen nimi<input name="yritys" required autocomplete="organization"></label>
+      <label>Y-tunnus<input name="ytunnus" required placeholder="1234567-8" pattern="\d{7}-\d"></label>
+      <label class="full">Verkkolaskuosoite tai laskutussähköposti<input name="laskutusosoite" required></label>
+      <label class="full">Yhteyshenkilön sähköposti <em>vahvistus lähtee tähän</em><input type="email" name="email" required autocomplete="email"></label>
+      <label class="full">Osallistujien nimet <em>voi täydentää myöhemmin</em><textarea name="osallistujat" rows="2"></textarea></label>
+    </div>
+    <button class="send" type="submit">Lähetä laskupyyntö</button>
+    <div class="err" id="t-err">Lähetys ei onnistunut. Lähetä tiedot sähköpostilla: <a href="mailto:kasvuntekijat@gmail.com">kasvuntekijat@gmail.com</a></div>
+    <button type="button" class="back" id="t-back">← Takaisin maksutapoihin</button>
+  </form>
+
+  <div class="box done" role="status">
+    <div class="ok" aria-hidden="true"></div>
+    <h2>Kiitos, laskupyyntö on vastaanotettu</h2>
+    <p>Vahvistus on matkalla yhteyshenkilön sähköpostiin. Lähetämme laskun 1–2 arkipäivän kuluessa. Erillistä lippua ei tarvita: osallistujat ovat ovella osallistujalistalla.</p>
+  </div>
+
+  <div class="facts" id="t-facts"><b>Paikka:</b> Museo Militaria, Tykkihalli, Vanhankaupunginkatu 19, Hämeenlinna<br><b>Aika:</b> klo 13.00–16.00, kahvit klo 12.30<br>Kysyttävää? <a href="mailto:kasvuntekijat@gmail.com">kasvuntekijat@gmail.com</a></div>
+</div>
+
+<div class="wrap missing" id="t-missing" hidden>
+  <p>Tätä lippua ei löytynyt. Tarkista linkki tai katso liput osoitteesta <a href="https://seminaarit.kirsilehto.fi/">seminaarit.kirsilehto.fi</a>.</p>
+</div>
+
+<script>
+(() => {
+  const D = {"3852aada31a63b025700da22aad42f1a": {"t": "Yrityslippu", "s": "Puolustusseminaari", "meta": "to 14.1.2027 · 1 osallistuja", "p": 250, "holvi": "https://holvi.com/shop/kirsilehto/product/3852aada31a63b025700da22aad42f1a/", "tap": "Kansallinen puolustusalan seminaari 14.1.2027", "lasku": true, "th": "puolustus"}, "c579592f470da53187966df5961003b4": {"t": "Yrityslippu", "s": "Talousseminaari", "meta": "ke 17.2.2027 · 1 osallistuja", "p": 250, "holvi": "https://holvi.com/shop/kirsilehto/product/c579592f470da53187966df5961003b4/", "tap": "Kansallinen talouskasvun seminaari 17.2.2027", "lasku": true, "th": "kasvu"}, "ffb46067651629cdbeb3f9a960759d88": {"t": "Yrityslippu", "s": "Molemmat seminaarit", "meta": "14.1. + 17.2.2027 · 1 osallistuja", "p": 400, "holvi": "https://holvi.com/shop/kirsilehto/product/ffb46067651629cdbeb3f9a960759d88/", "tap": "Kansallinen puolustusalan seminaari 14.1.2027 + Kansallinen talouskasvun seminaari 17.2.2027", "lasku": true, "th": "puolustus"}, "7c65a08395771930d25beaa69a11d317": {"t": "5 yrityslippua", "s": "Puolustusseminaari", "meta": "to 14.1.2027 · 200 € / hlö", "p": 1000, "holvi": "https://holvi.com/shop/kirsilehto/product/7c65a08395771930d25beaa69a11d317/", "tap": "Kansallinen puolustusalan seminaari 14.1.2027", "lasku": true, "th": "puolustus"}, "735ba54112b026e424acff08afabcdc4": {"t": "5 yrityslippua", "s": "Talousseminaari", "meta": "ke 17.2.2027 · 200 € / hlö", "p": 1000, "holvi": "https://holvi.com/shop/kirsilehto/product/735ba54112b026e424acff08afabcdc4/", "tap": "Kansallinen talouskasvun seminaari 17.2.2027", "lasku": true, "th": "kasvu"}, "92041a22979f7ac4130fda540cf2d9cf": {"t": "Startup-lippu", "s": "Puolustusseminaari", "meta": "to 14.1.2027 · 1 osallistuja", "p": 140, "holvi": "https://holvi.com/shop/kirsilehto/product/92041a22979f7ac4130fda540cf2d9cf/", "tap": "Kansallinen puolustusalan seminaari 14.1.2027", "lasku": true, "th": "puolustus"}, "38165261dffb7d3b2667a5a6893917e0": {"t": "Startup-lippu", "s": "Talousseminaari", "meta": "ke 17.2.2027 · 1 osallistuja", "p": 140, "holvi": "https://holvi.com/shop/kirsilehto/product/38165261dffb7d3b2667a5a6893917e0/", "tap": "Kansallinen talouskasvun seminaari 17.2.2027", "lasku": true, "th": "kasvu"}, "ff0fbb4d57388736e3003a077f3ccbd2": {"t": "Startup-lippu", "s": "Molemmat seminaarit", "meta": "14.1. + 17.2.2027 · 1 osallistuja", "p": 250, "holvi": "https://holvi.com/shop/kirsilehto/product/ff0fbb4d57388736e3003a077f3ccbd2/", "tap": "Kansallinen puolustusalan seminaari 14.1.2027 + Kansallinen talouskasvun seminaari 17.2.2027", "lasku": true, "th": "puolustus"}, "5ba120f954b9130151d5f4fc091b2adb": {"t": "8 startup-lippua", "s": "Puolustusseminaari", "meta": "to 14.1.2027 · 125 € / hlö", "p": 1000, "holvi": "https://holvi.com/shop/kirsilehto/product/5ba120f954b9130151d5f4fc091b2adb/", "tap": "Kansallinen puolustusalan seminaari 14.1.2027", "lasku": true, "th": "puolustus"}, "14ea703543c8675b5d340fe67d2f6c56": {"t": "8 startup-lippua", "s": "Talousseminaari", "meta": "ke 17.2.2027 · 125 € / hlö", "p": 1000, "holvi": "https://holvi.com/shop/kirsilehto/product/14ea703543c8675b5d340fe67d2f6c56/", "tap": "Kansallinen talouskasvun seminaari 17.2.2027", "lasku": true, "th": "kasvu"}, "10bbf6e0428258433438f908c2bec639": {"t": "Henkilölippu", "s": "Puolustusseminaari", "meta": "to 14.1.2027 · 1 osallistuja", "p": 140, "holvi": "https://holvi.com/shop/kirsilehto/product/10bbf6e0428258433438f908c2bec639/", "tap": "Kansallinen puolustusalan seminaari 14.1.2027", "lasku": false, "th": "puolustus"}, "a310f08fe30fa63e03e12d09d42d8e1b": {"t": "Henkilölippu", "s": "Talousseminaari", "meta": "ke 17.2.2027 · 1 osallistuja", "p": 140, "holvi": "https://holvi.com/shop/kirsilehto/product/a310f08fe30fa63e03e12d09d42d8e1b/", "tap": "Kansallinen talouskasvun seminaari 17.2.2027", "lasku": false, "th": "kasvu"}, "8607ab600117b49e572edd89265840e2": {"t": "Henkilölippu", "s": "Molemmat seminaarit", "meta": "14.1. + 17.2.2027 · 1 osallistuja", "p": 250, "holvi": "https://holvi.com/shop/kirsilehto/product/8607ab600117b49e572edd89265840e2/", "tap": "Kansallinen puolustusalan seminaari 14.1.2027 + Kansallinen talouskasvun seminaari 17.2.2027", "lasku": false, "th": "puolustus"}};
+  const d = D[location.hash.slice(1)];
+  if (!d) { document.getElementById('t-main').hidden = true; document.getElementById('t-missing').hidden = false; return; }
+  const eur = n => n.toLocaleString('fi-FI').replace(/\s/g, '\u00a0') + '\u00a0€';
+  const pvm = d.meta.split(' · ')[0];
+  document.body.classList.toggle('kasvu', d.th === 'kasvu');
+  document.title = d.t + ' – ' + d.s + ' | Kirsi Lehdon seminaarit';
+  document.getElementById('t-k').textContent = d.s === 'Molemmat seminaarit' ? 'Kansalliset seminaarit 2027' : (d.th === 'kasvu' ? 'Kansallinen talouskasvun seminaari' : 'Kansallinen puolustusalan seminaari');
+  document.getElementById('t-h').textContent = d.th === 'kasvu' && d.s !== 'Molemmat seminaarit' ? 'Rohkeutta ja energiaa – mitä tarvitset, Suomi?' : (d.s === 'Molemmat seminaarit' ? 'Puolustus ja talouskasvu' : 'Mihin menet Eurooppa – mihin Suomi?');
+  document.getElementById('t-p').textContent = pvm + ' · Museo Militaria, Hämeenlinna';
+  document.getElementById('t-nm').textContent = d.t;
+  document.getElementById('t-sm').textContent = d.s + ' · ' + d.meta;
+  document.getElementById('t-pr').textContent = eur(d.p);
+  document.getElementById('t-holvi').href = d.holvi;
+  if (!d.lasku) { document.getElementById('t-lasku').remove(); document.getElementById('t-pay2').classList.add('one'); }
+  document.getElementById('f-tap').value = d.tap;
+  document.getElementById('f-lippu').value = d.t + ' – ' + d.s + ' (lähipiirihinta)';
+  document.getElementById('f-summa').value = eur(d.p);
+  const form = document.getElementById('t-form');
+  document.getElementById('t-lasku')?.addEventListener('click', () => { document.body.classList.add('lasku'); form.yritys.focus(); });
+  document.getElementById('t-back').addEventListener('click', () => document.body.classList.remove('lasku'));
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    document.getElementById('t-err').style.display = 'none';
+    try {
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
+      if (!res.ok) throw new Error(res.status);
+      document.body.classList.add('sent'); window.scrollTo(0, 0);
+    } catch (err) { document.getElementById('t-err').style.display = 'block'; }
+  });
+})();
+</script>
+</body>
+</html>

@@ -25,3 +25,8 @@
   for = "/lahipiiri*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow, noarchive"
+
+[[headers]]
+  for = "/tilaus*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
