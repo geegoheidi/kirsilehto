@@ -68,7 +68,8 @@
     document.getElementById('k-vat').textContent = K && l.kampanja ? `Ennakkohinta ${S.kampanja.paiva} asti` : 'Lopullinen hinta';
     document.getElementById('k-save').textContent = K && l.kampanja ? `${S.kampanja.paiva} jälkeen ${eur(l.hinta)}` : (l.saasto || '');
     const go = document.getElementById('k-go');
-    go.textContent = `Maksa ${eur(b)} Holvissa`;
+    go.innerHTML = 'Siirry maksamaan Holviin <span aria-hidden="true">→</span>';
+    go.setAttribute('aria-label', `Siirry maksamaan ${eur(b)} Holviin`);
     go.href = linkki(l);
     document.getElementById('k-warn').style.display = (!lasku && linkki(l).startsWith('HOLVI_')) ? 'block' : 'none';
     document.getElementById('k-lippu').value = l.nimi + (K && l.kampanja ? ' (ennakkohinta)' : '');

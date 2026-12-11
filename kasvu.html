@@ -66,7 +66,7 @@ window.SEMINAARI = {
 </script>
 
 <script src="/kampanja.js?v=20261124a"></script>
-<link rel="stylesheet" href="/kirsi.css?v=20261124c">
+<link rel="stylesheet" href="/kirsi.css?v=20261211a">
 </head>
 <body class="teema-kasvu">
 
@@ -258,7 +258,7 @@ window.SEMINAARI = {
     <input type="hidden" name="summa" id="k-summa">
 
     <ol class="steps" aria-label="Ostovaiheet">
-      <li class="on">1 Valitse lippu</li><li class="on" id="k-s2">2 Maksu Holvissa</li><li>3 Lippu sähköpostiin</li>
+      <li class="on">1 Valitse lippu</li><li class="on" id="k-s2">2 Maksu Holvissa</li><li>3 Kuitti sähköpostiin</li>
     </ol>
 
     <fieldset class="opts" id="k-opts"><legend class="lbl">Lippu</legend></fieldset>
@@ -266,7 +266,7 @@ window.SEMINAARI = {
     <div>
       <div class="lbl" id="pay-lbl">Miten maksat?</div>
       <div class="pay" role="radiogroup" aria-labelledby="pay-lbl">
-        <label><input type="radio" name="maksutapa" value="nyt" checked><b>Maksa nyt</b><span>Kortti, verkkopankki tai MobilePay</span></label>
+        <label><input type="radio" name="maksutapa" value="nyt" checked><b>Maksa verkossa Holvissa ↗</b><span>Siirryt maksusivulle: kortti, verkkopankki tai MobilePay</span></label>
         <label class="lasku-opt"><input type="radio" name="maksutapa" value="lasku"><b>Lasku yritykselle</b><span>14 pv netto, myös verkkolasku</span></label>
       </div>
     </div>
@@ -284,13 +284,21 @@ window.SEMINAARI = {
       <div><div class="sum" id="k-sum"></div><div class="vat" id="k-vat"></div></div>
     </div>
 
+    <div class="holvi-info go" aria-live="polite">
+      <b>Näin maksu etenee</b>
+      <ol>
+        <li>Siirryt Holvin turvalliselle maksusivulle (holvi.com).</li>
+        <li>Täytä osallistujan nimi ja maksa kortilla, verkkopankissa tai MobilePaylla.</li>
+        <li>Saat kuitin sähköpostiin. Erillistä lippua ei tarvita, sillä nimesi on ovella osallistujalistalla.</li>
+      </ol>
+    </div>
     <a class="btn k-cta go" id="k-go" href="#">Maksa</a>
     <button class="btn k-cta send" type="submit">Lähetä laskupyyntö</button>
     <div class="hnote">Henkilölippu maksetaan itse kortilla, verkkopankissa tai MobilePaylla. Jos yritys maksaa, valitse yrityslippu.</div>
     <div class="warn" id="k-warn">Holvi-linkki puuttuu vielä tältä lipulta (asetukset sivun alussa).</div>
     <div class="err" id="k-err">Lähetys ei onnistunut. Lähetä tiedot sähköpostilla: <a href="mailto:kasvuntekijat@gmail.com">kasvuntekijat@gmail.com</a></div>
 
-    <div class="trust"><span>Ei rekisteröitymistä</span><span>Kortti, verkkopankki, MobilePay</span><span>Kuitti heti</span></div>
+    <div class="trust"><span>Ei rekisteröitymistä</span><span>Turvallinen maksu Holvissa</span><span>Kuitti heti</span></div>
     <p class="alt">Yli 3 hengen ryhmä? <a href="mailto:kasvuntekijat@gmail.com?subject=Tarjouspyynt%C3%B6%3A%20Kansallinen%20talouskasvun%20seminaari">Pyydä tarjous</a></p>
   </form>
 
@@ -302,6 +310,6 @@ window.SEMINAARI = {
   </div>
 </dialog>
 
-<script src="/kassa.js?v=20261124c"></script>
+<script src="/kassa.js?v=20261211a"></script>
 </body>
 </html>
